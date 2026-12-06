@@ -3,14 +3,22 @@
 A survey-style party game for two teams, made for a church small-group Christmas party.
 
 ## Setting up: TV and phone
-The game uses two screens. The TV shows only the game board, and the host runs everything from a phone.
+The game uses two screens. The TV shows only the game board, and the host runs everything from a phone. There are two ways to run it.
 
-1. **On the TV:** open the game link on a computer connected to the TV (or a smart TV's browser) and choose **This is the TV**. Click once to turn on sound and go full screen. Double-click the board any time to leave or re-enter full screen.
-2. **On the host's phone:** open the same link and choose **This is the host's phone**. The bar at the top says **TV connected** when the two are linked.
+### Option A: GitHub Pages (no Claude needed)
+One-time setup: in this repository on GitHub, go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**. After a minute or two the game is live at:
 
-The phone sees every answer. The TV only gets an answer when the host reveals it.
+**https://kyle-b-frazier.github.io/family-fued---christmas-party/**
 
-Both screens must be signed in to Claude as the game's owner (or an editor) for the phone to control the TV across devices. If you open `index.html` straight from this repository instead, the two views only connect when they're open in the same browser on one computer, for example the host view on a laptop and the board in a second window on the TV.
+1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the board** to turn on sound and go full screen. The TV shows a 4-letter **game code** and a QR code.
+2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
+
+The phone connects to the TV directly through the free [PeerJS](https://peerjs.com) service. Both devices need internet, but they don't need to be on the same Wi-Fi. The TV keeps its game code if the page is reloaded, and the phone reconnects on its own. The code also stays in the corner of the board in case you need to reconnect a phone mid-game.
+
+### Option B: the Claude link
+Open the game's Claude artifact link on both screens and choose **This is the TV** or **This is the host's phone**. Both screens need to be signed in to Claude with the game owner's account. No code is needed.
+
+**On either option:** double-click the TV board to leave or re-enter full screen. The phone sees every answer, and the TV only gets an answer when the host reveals it.
 
 ## How to play (host)
 1. Type each group's name in the **Teams** section.

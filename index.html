@@ -90,6 +90,14 @@ button{cursor:pointer}
 .ovw h2{font:400 150px/1 "Lilita One",Nunito,sans-serif;margin:0;color:var(--snow);text-shadow:0 7px 0 var(--red2)}
 .ovw p{font-size:34px;color:var(--soft);margin:22px 0 0}
 .ovw .big{font:400 72px/1.1 "Lilita One",Nunito,sans-serif;color:var(--gold);margin-top:30px}
+.tvcode{justify-self:end;font-size:22px;font-weight:800;color:var(--soft)}
+.join{display:grid;grid-template-columns:320px auto;gap:50px;align-items:center;text-align:left;margin:40px auto 0;width:max-content;max-width:1400px}
+.qr{width:320px;height:320px;background:#fff;border-radius:22px;padding:12px}
+.qr svg{width:100%;height:100%;display:block}
+.join .lbl{font-size:30px;color:var(--soft)}
+.join .code{font:400 150px/1 "Lilita One",Nunito,sans-serif;color:var(--gold);letter-spacing:.08em}
+.join .how{font-size:28px;color:var(--soft);max-width:760px;line-height:1.35;margin:10px 0 0}
+.join .how b{color:var(--snow)}
 .ovs{background:#000000cc;cursor:pointer}
 .ovs .card{background:var(--bg2);border:5px solid var(--gold2);border-radius:30px;padding:46px 60px;max-width:1100px}
 .ovs h2{font:400 80px/1 "Lilita One",Nunito,sans-serif;margin:0 0 16px}
@@ -136,6 +144,7 @@ button{cursor:pointer}
 .seg button.on{background:var(--gold);color:var(--dark)}
 .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 select{min-height:48px;width:100%;font-size:16px;border-radius:12px;border:2px solid #ffffff33;background:var(--bg2);padding:6px 10px}
+.pair input{width:9ch;min-height:48px;text-align:center;font:400 28px/1 "Lilita One",Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#00000033;border:2px solid #ffffff44;border-radius:12px}
 .link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:10px 0;font-weight:800}
 .ed{position:fixed;inset:0;z-index:30;background:#000000aa;display:grid;place-items:center;padding:12px}
 .card2{width:min(820px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--bg2);border:3px solid var(--gold2);border-radius:20px;padding:18px}
@@ -185,10 +194,10 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     </div>
     <div class="tvq title" id="tq">Christmas Feud</div>
     <div class="tvboard" id="tboard"></div>
-    <div class="tvfoot"><div class="tvsrc" id="tsrc"></div><div class="tvx" id="tx"></div><div></div></div>
+    <div class="tvfoot"><div class="tvsrc" id="tsrc"></div><div class="tvx" id="tx"></div><div class="tvcode" id="tcode"></div></div>
     <div class="ov ovx" id="ovx" hidden><div></div></div>
     <div class="ov ovi" id="ovi" hidden><div><b id="ovib">Round 2</b><span id="ovis"></span></div></div>
-    <div class="ov ovw" id="ovw"><div><h2>Christmas Feud</h2><p id="ovwp">Waiting for the host. Open this page on the host's phone and choose “This is the host's phone.”</p><div class="big" id="ovwb" hidden></div></div></div>
+    <div class="ov ovw" id="ovw"><div><h2>Christmas Feud</h2><p id="ovwp">Waiting for the host. Open this page on the host's phone and choose “This is the host's phone.”</p><div class="big" id="ovwb" hidden></div><div class="join" id="ovwj" hidden><div class="qr" id="ovwqr"></div><div><div class="lbl">Game code</div><div class="code" id="ovwcode"></div><p class="how" id="ovwhow"></p></div></div></div></div>
     <div class="ov ovs" id="ovs"><div class="card"><h2>Ready the TV board</h2><p>Click anywhere to turn on sound and go full screen.</p><p>Double-click the board any time to leave or re-enter full screen.</p><span class="go">Start the board</span></div></div>
   </div>
 </section>
@@ -198,6 +207,13 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     <div class="hbar">
       <span class="conn" id="conn">Connecting…</span>
       <div class="hstat"><span id="hround">Round 1</span><b id="hbank">0</b><span>on the board</span></div>
+    </div>
+
+    <div class="sec pair" id="pair" hidden>
+      <h3>Connect to the TV</h3>
+      <p class="small">Type the game code shown on the TV, or scan the TV's QR code with this phone.</p>
+      <div class="line mt"><input id="pcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="TV game code"><button class="btn gold" id="pgo" type="button">Connect</button></div>
+      <p class="small mt" id="pmsg"></p>
     </div>
 
     <div class="sec">
@@ -317,7 +333,7 @@ const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function payload(){const q=cur();let winner=-1;if(S.over){const[a,b]=S.teams;winner=a.score===b.score?2:a.score>b.score?0:1}
 return{v:1,hid,seq,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",src:(q.s||"").slice(0,120),a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
-function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
+function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc&&pcOpen)try{pc.send(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
 function change(fn){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();fn();seq++;persist();hRender();broadcast()}
 function message(){const c=S.control;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Pick one more question to break it.":`Game over: ${nm(a.score>b.score?0:1)} wins.`}
 if(S.awarded)return"Points awarded. Reveal the rest if you like, then tap Next question.";
@@ -325,7 +341,7 @@ if(S.strikes>=3&&c!=null)return`Three strikes! ${nm(1-c)} gets one guess to stea
 if(c==null)return"Face-off: read the question. The first good answer wins. Tap “Playing” for that team.";
 if(S.rev.length===cur().a.length)return`Board cleared! Award the points to ${nm(c)}.`;
 return`${nm(c)} is playing. ${3-S.strikes} ${3-S.strikes===1?"strike":"strikes"} left.`}
-function conn(){const el=$("conn");let t,c;if(sendErr){t=sendErr;c="no"}else if(tvPeers>0||Date.now()-bcTvAt<9000){t="TV connected";c="ok"}else if(roomOk===false&&!bc){t="Can't reach the TV from here";c="no"}else{t="Waiting for the TV";c=""}el.textContent=t;el.className="conn "+c}
+function conn(){const el=$("conn");let t,c;const on=tvPeers>0||Date.now()-bcTvAt<9000||pcOpen;if(sendErr){t=sendErr;c="no"}else if(on){t=pcOpen?`TV ${hCode} connected`:"TV connected";c="ok"}else if(usePeer&&hCode.length<4){t="Enter the TV's code";c="no"}else if(usePeer&&pErr){t="TV not connected";c="no"}else if(usePeer){t=`Connecting to TV ${hCode}…`;c=""}else if(roomOk===false&&!bc){t="Can't reach the TV from here";c="no"}else{t="Waiting for the TV";c=""}el.textContent=t;el.className="conn "+c;if(usePeer){$("pair").hidden=pcOpen;$("pmsg").textContent=pErr}}
 function hRender(){const q=cur();
 $("hround").textContent=`Round ${S.round}`+(S.mult>1?` (×${S.mult})`:"");$("hbank").textContent=S.awarded?0:S.bank*S.mult;
 $("hqn").textContent=`Question ${S.qi+1} of ${S.qs.length}`+(S.played.includes(S.qi)?", already played":"");$("hq").textContent=q.q;$("hsrc").textContent=q.s?`Survey: ${q.s}`:"";
@@ -358,7 +374,7 @@ $("hpick").onchange=e=>{const i=+e.target.value;if(i!==S.qi)change(()=>{S.qi=i;S
 let newT=0;$("bNew").onclick=()=>{const b=$("bNew");if(!newT){b.textContent="Tap again to reset scores";newT=setTimeout(()=>{newT=0;b.textContent="New game"},3500);return}clearTimeout(newT);newT=0;b.textContent="New game";change(()=>{const names=S.teams.map(t=>t.name),qs=S.qs;S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset()})};
 setupEditor();hRender();
 if(bc)bc.addEventListener("message",e=>{const d=e.data;if(d&&d.hello==="tv"){const was=Date.now()-bcTvAt<9000;bcTvAt=Date.now();if(!was)broadcast();conn()}});
-roomP.then(r=>{room=r;roomOk=!!r;if(!r){conn();return}
+roomP.then(r=>{room=r;roomOk=!!r;if(!r){hostPeerStart(joinCode);return}
 r.presence({role:"host"}).catch(()=>{});
 r.on("hello",()=>broadcast());
 r.onPeers(ch=>{tvPeers=ch.peers.filter(p=>!p.sameTab&&p.presence&&p.presence.role==="tv").length;if(ch.joined.some(p=>!p.sameTab))broadcast();conn()},()=>{roomOk=false;conn()});
@@ -392,7 +408,7 @@ function showX(n){const o=$("ovx");o.firstElementChild.innerHTML="<span>X</span>
 function intro(d){$("ovib").textContent=`Round ${d.round}`;$("ovis").textContent=d.mult===2?"Double points":d.mult===3?"Triple points":"";const o=$("ovi");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2400)}
 function tvApply(raw){if(!valid(raw))return;const d=clean(raw),p=T;if(p&&d.hid===p.hid&&d.seq<=p.seq)return;T=d;
 const live=!!p&&tvStarted;
-$("ovw").hidden=!d.over;if(d.over){const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
+$("ovw").hidden=!d.over;if(d.over){$("ovwj").hidden=true;const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
 if(!p||d.key!==p.key){buildBoard(d);if(live&&!d.over){intro(d);sBell()}}
 else{let added=0;d.a.forEach((x,i)=>{const was=p.a[i];if(x&&!was){setTile(i,x,true);added++}else if(!x&&was)setTile(i,null,true);else if(x&&was&&(x[0]!==was[0]||x[1]!==was[1]))setTile(i,x,false)});if(live&&added===1)sDing();else if(live&&added>1)sBell()}
 for(let i=0;i<2;i++){const el=$("ts"+i),to=d.teams[i].score;$("tn"+i).textContent=d.teams[i].name;$("tt"+i).classList.toggle("ctrl",d.control===i&&!d.over);
@@ -409,12 +425,51 @@ buildBoard({a:new Array(8).fill(null)});
 $("ovs").onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tvStarted=true;$("ovs").hidden=true;fs()};
 $("stage").addEventListener("dblclick",e=>{if(tvStarted)fs()});
 if(bc){bc.addEventListener("message",e=>tvApply(e.data));const hi=()=>{try{bc.postMessage({hello:"tv"})}catch(e){}};hi();setInterval(hi,3000)}
-roomP.then(r=>{if(!r)return;r.presence({role:"tv"}).catch(()=>{});r.on("state",m=>tvApply(m.data));r.emit("hello",{}).catch(()=>{});
+roomP.then(r=>{if(!r){tvPeerStart();return}r.presence({role:"tv"}).catch(()=>{});r.on("state",m=>tvApply(m.data));r.emit("hello",{}).catch(()=>{});
 r.onPeers(ch=>{if(ch.joined.some(p=>!p.sameTab&&p.presence&&p.presence.role==="host"))r.emit("hello",{}).catch(()=>{})})})}
 function fs(){try{const d=document;if(d.fullscreenElement){d.exitFullscreen()}else{const p=d.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 
+/* ---------------- connection without Claude (PeerJS) ---------------- */
+const PFX="christmasfeud-",ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ";
+const LIBS={peer:["https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js","https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"],qr:["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js","https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"]};
+const libP={};
+function lib(name){return libP[name]||(libP[name]=(async()=>{for(const src of LIBS[name]){try{await new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});return true}catch(e){}}return false})())}
+function peerOpts(){const h=new URLSearchParams(location.search).get("peerhost");if(!h)return{debug:0};const[host,port]=h.split(":");return{host,port:+port||9000,path:"/",secure:false,debug:0}}
+const genCode=()=>Array.from({length:4},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join("");
+const cleanCode=x=>String(x||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const NETERR=["network","server-error","socket-error","socket-closed"];
+let usePeer=false,joinCode="",tvPeer=null,tvCode="",idTries=0,hPeer=null,pc=null,pcOpen=false,hCode="",pErr="",dialAt=0;
+
+function tvPeerStart(){usePeer=true;tvCode=cleanCode(lsGet("cf-tv-code"));if(tvCode.length!==4)tvCode=genCode();lsSet("cf-tv-code",tvCode);showJoin();
+lib("peer").then(ok=>{if(!ok||!window.Peer){$("ovwp").textContent="Couldn't load the connection library. Check the TV's internet connection, then reload this page.";return}openTvPeer()})}
+function openTvPeer(){try{tvPeer&&tvPeer.destroy()}catch(e){}const p=new Peer(PFX+tvCode.toLowerCase(),peerOpts());tvPeer=p;
+p.on("open",()=>{idTries=0;showJoin()});
+p.on("connection",c=>{c.on("open",()=>{try{c.send({hello:"tv"})}catch(e){}});c.on("data",d=>tvApply(d))});
+p.on("disconnected",()=>setTimeout(()=>{if(tvPeer===p&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},2000));
+p.on("error",e=>{if(e.type==="unavailable-id"){if(++idTries>3){tvCode=genCode();lsSet("cf-tv-code",tvCode);idTries=0;showJoin()}setTimeout(openTvPeer,3000)}else if(NETERR.includes(e.type))setTimeout(()=>{if(tvPeer!==p)return;if(p.destroyed)openTvPeer();else if(p.disconnected)try{p.reconnect()}catch(x){}},4000)})}
+function showJoin(){$("tcode").textContent=`Game code ${tvCode}`;$("ovwcode").textContent=tvCode;const web=/^https?:$/.test(location.protocol),url=web?location.origin+location.pathname+"#join-"+tvCode:"";
+const how=$("ovwhow");how.textContent="";const b=document.createElement("b");b.textContent=web?(location.host+location.pathname).replace(/\/(index\.html)?$/,""):"this page";how.append("On the host's phone, scan the QR code, or open ",b," and enter the game code.");
+$("ovwp").textContent="Waiting for the host's phone to connect.";$("ovwj").hidden=false;
+const qr=$("ovwqr");if(!url){qr.hidden=true;return}lib("qr").then(ok=>{if(!ok||!window.qrcode){qr.hidden=true;return}const q=qrcode(0,"M");q.addData(url);q.make();qr.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});qr.hidden=false})}
+
+function hostPeerStart(code){usePeer=true;$("pair").hidden=false;hCode=cleanCode(code);if(hCode.length!==4)hCode=cleanCode(lsGet("cf-host-code"));$("pcode").value=hCode;
+$("pgo").onclick=()=>{hCode=cleanCode($("pcode").value);$("pcode").value=hCode;pErr="";if(hCode.length<4){pErr="The game code is 4 letters.";conn();return}lsSet("cf-host-code",hCode);dial()};
+$("pcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("pgo").click()});
+lib("peer").then(ok=>{if(!ok||!window.Peer){pErr="Couldn't load the connection library. Check this phone's internet connection, then reload.";conn();return}openHostPeer()});
+setInterval(()=>{if(!pcOpen&&hCode.length===4&&hPeer&&hPeer.open&&Date.now()-dialAt>8000)dial()},4000);conn()}
+function openHostPeer(){const p=new Peer(peerOpts());hPeer=p;
+p.on("open",()=>dial());
+p.on("disconnected",()=>setTimeout(()=>{if(!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},2000));
+p.on("error",e=>{if(e.type==="peer-unavailable"){pErr=`No TV found with code ${hCode}. Check the code on the TV. Still trying…`;conn()}else if(NETERR.includes(e.type)){pErr="Connection trouble. Still trying…";conn();setTimeout(()=>{if(hPeer===p&&p.destroyed)openHostPeer()},4000)}})}
+function dial(){if(!hPeer||!hPeer.open||hCode.length!==4){conn();return}try{pc&&pc.close()}catch(e){}dialAt=Date.now();const c=hPeer.connect(PFX+hCode.toLowerCase(),{reliable:true});pc=c;pcOpen=false;conn();
+c.on("open",()=>{if(pc!==c)return;pcOpen=true;pErr="";lsSet("cf-host-code",hCode);conn();broadcast()});
+c.on("data",d=>{if(d&&d.hello==="tv")broadcast()});
+const down=()=>{if(pc===c&&pcOpen){pcOpen=false;dialAt=0;conn()}};c.on("close",down);c.on("error",down)}
+
 /* routing */
-function route(){const m=location.hash.slice(1);const v=m==="tv"||m==="host"?m:"pick";$("pick").hidden=v!=="pick";$("tv").hidden=v!=="tv";$("host").hidden=v!=="host";
+function route(){const m=location.hash.slice(1);if(m.startsWith("join-")){joinCode=cleanCode(m.slice(5));if(hostStarted&&usePeer&&joinCode.length===4){hCode=joinCode;$("pcode").value=hCode;pErr="";dial()}}const v=m==="tv"||m==="host"?m:m.startsWith("join-")?"host":"pick";$("pick").hidden=v!=="pick";$("tv").hidden=v!=="tv";$("host").hidden=v!=="host";
 if(v==="host"&&!hostStarted){hostStarted=true;window.claude?.hot?.ready?window.claude.hot.ready(hostStart):hostStart(window.claude?.hot?.data??null)}
 if(v==="tv"&&!tvStartedOnce){tvStartedOnce=true;tvStart()}}
 let tvStartedOnce=false;
