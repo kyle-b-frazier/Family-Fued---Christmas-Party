@@ -10,7 +10,7 @@
 <style>
 /* VOICE party game, warm and bright, readable from the back of a fellowship hall
    IDEA a wall of wrapped presents: every hidden answer is a gift to unwrap
-   PICTURE the answer board itself, gift tiles with ribbons that flip open to the answer
+   PICTURE the answer board itself, gift tiles whose wrapping lifts away to show the answer
    COLOUR evergreen ground, cranberry red, gold tags, snow-white answer cards
    TYPE Lilita One for display + Nunito for text
    LAYOUT garland and title on top, two scores with the bank between, board full width, host bar below; phone stacks to one column */
@@ -57,18 +57,17 @@ main{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px) 28px}
 .q{font:400 clamp(24px,3.4vw,40px)/1.12 "Lilita One",Nunito,sans-serif;margin:10px 0 6px;text-wrap:balance}
 .msg{min-height:26px;font-size:17px;color:var(--soft);margin:0}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px;padding:14px;border-radius:24px;background:#04170f;border:4px solid var(--gold2);box-shadow:inset 0 0 0 3px #00000055,0 10px 0 #04170f88}
-.tile{all:unset;display:block;height:clamp(58px,7.5vw,78px);perspective:900px;cursor:pointer;border-radius:14px}
+.tile{all:unset;display:block;position:relative;height:clamp(58px,7.5vw,78px);cursor:pointer;border-radius:14px;overflow:hidden;background:#04170f}
 .tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tile[disabled]{cursor:default}
-.in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
-.tile.open .in{transform:rotateX(180deg)}
-.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center}
-.back{justify-content:center;background:linear-gradient(90deg,transparent 47%,var(--rb) 47% 53%,transparent 53%),repeating-linear-gradient(135deg,#ffffff10 0 10px,transparent 10px 22px),linear-gradient(180deg,var(--g1),var(--g2));box-shadow:inset 0 -5px 0 #0000003a,inset 0 2px 0 #ffffff30}
+.in{position:relative;display:block;height:100%}
+.face{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center}
+.back{z-index:2;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .45s ease-in;justify-content:center;background:linear-gradient(90deg,transparent 47%,var(--rb) 47% 53%,transparent 53%),repeating-linear-gradient(135deg,#ffffff10 0 10px,transparent 10px 22px),linear-gradient(180deg,var(--g1),var(--g2));box-shadow:inset 0 -5px 0 #0000003a,inset 0 2px 0 #ffffff30}
 .back::before{content:"";position:absolute;left:0;right:0;top:50%;height:12%;transform:translateY(-50%);background:var(--rb);opacity:.9}
 .g0{--g1:#2f9b62;--g2:#1c7246;--rb:#d62839}
 .g1{--g1:#e0434f;--g2:#ad1f2c;--rb:#f2c14e}
 .tag{position:relative;z-index:1;display:grid;place-items:center;width:clamp(38px,4.6vw,50px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a8,var(--gold) 55%,var(--gold2));color:var(--dark);font:400 clamp(20px,2.4vw,28px)/1 "Lilita One",Nunito,sans-serif;box-shadow:0 3px 0 #00000055}
-.front{transform:rotateX(180deg);background:linear-gradient(180deg,#fffdf7,#f3e9d6);color:var(--dark);justify-content:space-between;gap:10px;padding-left:18px;overflow:hidden;box-shadow:inset 0 -4px 0 #0000001f}
+.front{z-index:1;transform:scale(.92);opacity:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1) .2s,opacity .2s .2s;background:linear-gradient(180deg,#fffdf7,#f3e9d6);color:var(--dark);justify-content:space-between;gap:10px;padding-left:18px;overflow:hidden;box-shadow:inset 0 -4px 0 #0000001f}
 .ans{font:400 clamp(18px,2.3vw,28px)/1.05 "Lilita One",Nunito,sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p{flex:none;align-self:stretch;display:grid;place-items:center;min-width:clamp(58px,7vw,84px);background:var(--red);color:#fff;font:400 clamp(24px,3vw,36px)/1 "Lilita One",Nunito,sans-serif;font-variant-numeric:tabular-nums}
 .blank{height:clamp(58px,7.5vw,78px);border-radius:14px;background:#0b2a1c;box-shadow:inset 0 3px 0 #00000055}
@@ -105,7 +104,9 @@ textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#
   .sx{width:44px;height:44px;font-size:32px}
   .hbtns .btn{padding:8px 12px}
 }
-@media(prefers-reduced-motion:reduce){.in{transition:none}.team.buzz{animation:none}}
+.tile.open .back{transform:translateY(-110%);opacity:0}
+.tile.open .front{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.back,.front{transition:none}.team.buzz{animation:none}}
 </style>
 </head>
 <body>
