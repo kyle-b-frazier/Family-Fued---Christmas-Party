@@ -1,4 +1,4 @@
-# The Great Christmas Survey
+# Christmas Feud
 
 A survey-style party game for two teams, made for a church small-group Christmas party.
 
