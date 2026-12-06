@@ -31,12 +31,11 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 **Undo last step** fixes any mistake, and **−5/+5** adjusts a score. Under **Game settings** you can also hide the question from the TV, jump to any question, see the survey sources, edit questions, or start a new game (tap twice).
 
 ## Questions
-The 50 built-in questions use real, published survey results. Every answer and point value comes from one of these polls:
-- **YouGov, US** (2020–2025): favorite and most disliked Christmas songs, favorite Christmas movie, movies people have seen, favorite holiday drink, Christmas trees (when they go up and come down, toppers, height, room, how many), Santa (finding out, how it felt, what age, how old is too old), kids' Santa traditions, holiday plans and travel, party size, gift shopping progress, when presents get opened, Christmas music on the radio, gifts wanted and bought, holiday party etiquette, the holiday meal, Elf on the Shelf, New Year's resolutions, favorite day of the year
-- **YouGov Big Survey on Christmas, Britain** (November 2025, 4,243 adults): favorite carol, favorite part of Christmas, who people spend Christmas Day with. These questions say "We asked Britons."
-- **Pew Research Center** (December 2013): what people most look forward to and like least about Christmas, and family traditions growing up
-- **Lifeway Research** (2022–2026): church Christmas events pastors plan and churchgoers enjoy, churches' biggest Christmas event and highest-attendance day, why people go to church at Christmas, how much of the Bible's Christmas story people know
-- **Monmouth University Poll** (2022 and 2023): favorite Christmas cookie, favorite carol, going to church at Christmas, holiday greetings
+The 50 built-in questions use real, published survey results from US polls. Every answer and point value comes from one of these:
+- **YouGov** (2020–2025): favorite and most disliked Christmas songs, favorite Christmas movie, movies people have seen, favorite holiday drink, Christmas trees (when they go up and come down, toppers, height, room, how many), holiday plans and travel, party size, gift shopping progress, when presents get opened, Christmas music on the radio, gifts wanted and bought, holiday party etiquette, the holiday meal, New Year's resolutions, favorite day of the year
+- **Lifeway Research** (2010–2026): church Christmas events pastors plan and churchgoers enjoy, churches' biggest Christmas event and highest-attendance days, why people go to church at Christmas, whether they'd go if invited, how much of the Bible's Christmas story people know, what households do at Christmas, what Americans agree with about Christmas, and what churchgoers give and donate at Christmas
+- **Pew Research Center** (2013 and 2026): what people look forward to and like least, family traditions growing up, whether Christmas is religious or cultural, words that describe the season, and which parts of the Christmas story people believe
+- **Monmouth University Poll** (2017, 2022 and 2023): favorite Christmas cookie, favorite carol, favorite animated TV special, going to church at Christmas, holiday greetings, whether the season is enjoyable or stressful
 - **American Psychological Association / Harris Poll** (November 2023): holiday stress
 - **National Retail Federation** (October 2025): where people shop for the holidays
 
