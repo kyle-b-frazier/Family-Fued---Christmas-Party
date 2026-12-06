@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Christmas Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE party game, warm and bright, readable from the back of a fellowship hall
+   IDEA a wall of wrapped presents: every hidden answer is a gift to unwrap
+   PICTURE the answer board itself, gift tiles with ribbons that flip open to the answer
+   COLOUR evergreen ground, cranberry red, gold tags, snow-white answer cards
+   TYPE Lilita One for display + Nunito for text
+   LAYOUT garland and title on top, two scores with the bank between, board full width, host bar below; phone stacks to one column */
+:root{color-scheme:dark;--bg:#0d3b2a;--bg2:#082a1d;--panel:#11482f;--ink:#fff8ec;--soft:#cfe3d6;--red:#d62839;--red2:#a51b2a;--gold:#f2c14e;--gold2:#c9952a;--snow:#fff8ec;--dark:#1a1410}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--bg2)}
+body{background:radial-gradient(140% 60% at 50% 0%,#14543a 0%,var(--bg) 50%,var(--bg2) 100%);background-color:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{position:relative}
+#garland{display:block;width:100%;height:46px}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;padding:4px max(3vw,16px) 0}
+h1{font:400 clamp(30px,4.4vw,48px)/1.05 "Lilita One",Nunito,sans-serif;letter-spacing:-.01em;margin:0;color:var(--snow);text-shadow:0 3px 0 var(--red2)}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff12;font-weight:800}
+.btn:hover{background:#ffffff22}
+.btn:active{transform:translateY(1px)}
+.btn.red{background:var(--red);border-color:#ff8a95;color:#fff}
+.btn.red:hover{background:#e63446}
+.btn.gold{background:var(--gold);border-color:#ffe3a0;color:var(--dark)}
+.btn.gold:hover{background:#ffd36a}
+.btn:disabled{opacity:.45;cursor:default}
+main{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px) 28px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2vw,24px);align-items:stretch}
+.team{position:relative;background:var(--panel);border:3px solid #ffffff1f;border-radius:20px;padding:12px 14px 12px;display:grid;gap:6px;justify-items:center;text-align:center;transition:border-color .2s,box-shadow .2s}
+.team.ctrl{border-color:var(--gold);box-shadow:0 0 0 4px #f2c14e33}
+.team.buzz{animation:pulse .9s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #f2c14e66}}
+.team input{width:100%;text-align:center;background:transparent;border:2px dashed transparent;border-radius:10px;padding:2px 6px;font:400 clamp(20px,2.6vw,30px)/1.15 "Lilita One",Nunito,sans-serif;color:var(--snow)}
+.team input:hover,.team input:focus{border-color:#ffffff40;outline:none}
+.pts{font:400 clamp(48px,7vw,84px)/1 "Lilita One",Nunito,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.badge{min-height:22px;font-size:14px;font-weight:800;color:var(--gold)}
+.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sm{min-height:44px;min-width:44px;padding:6px 12px;border-radius:10px;border:2px solid #ffffff2a;background:#00000026;font-weight:800;font-size:15px}
+.sm:hover{background:#ffffff1a}
+.bank{display:grid;align-content:center;justify-items:center;gap:4px;padding:10px clamp(12px,2vw,26px);border-radius:20px;background:var(--red);border:3px solid #ff8a95;box-shadow:inset 0 -6px 0 var(--red2);min-width:150px}
+.bank .lbl{font-size:15px;font-weight:800;color:#ffe1e4}
+.bnum{font:400 clamp(44px,6vw,72px)/1 "Lilita One",Nunito,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.mult{font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.qbox{text-align:center;margin:18px auto 14px;max-width:960px}
+.rnd{display:inline-block;font-weight:800;font-size:15px;color:var(--dark);background:var(--gold);border-radius:999px;padding:3px 14px}
+.q{font:400 clamp(24px,3.4vw,40px)/1.12 "Lilita One",Nunito,sans-serif;margin:10px 0 6px;text-wrap:balance}
+.msg{min-height:26px;font-size:17px;color:var(--soft);margin:0}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px;padding:14px;border-radius:24px;background:#04170f;border:4px solid var(--gold2);box-shadow:inset 0 0 0 3px #00000055,0 10px 0 #04170f88}
+.tile{all:unset;display:block;height:clamp(58px,7.5vw,78px);perspective:900px;cursor:pointer;border-radius:14px}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tile[disabled]{cursor:default}
+.in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.tile.open .in{transform:rotateX(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center}
+.back{justify-content:center;background:linear-gradient(90deg,transparent 47%,var(--rb) 47% 53%,transparent 53%),repeating-linear-gradient(135deg,#ffffff10 0 10px,transparent 10px 22px),linear-gradient(180deg,var(--g1),var(--g2));box-shadow:inset 0 -5px 0 #0000003a,inset 0 2px 0 #ffffff30}
+.back::before{content:"";position:absolute;left:0;right:0;top:50%;height:12%;transform:translateY(-50%);background:var(--rb);opacity:.9}
+.g0{--g1:#2f9b62;--g2:#1c7246;--rb:#d62839}
+.g1{--g1:#e0434f;--g2:#ad1f2c;--rb:#f2c14e}
+.tag{position:relative;z-index:1;display:grid;place-items:center;width:clamp(38px,4.6vw,50px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a8,var(--gold) 55%,var(--gold2));color:var(--dark);font:400 clamp(20px,2.4vw,28px)/1 "Lilita One",Nunito,sans-serif;box-shadow:0 3px 0 #00000055}
+.front{transform:rotateX(180deg);background:linear-gradient(180deg,#fffdf7,#f3e9d6);color:var(--dark);justify-content:space-between;gap:10px;padding-left:18px;overflow:hidden;box-shadow:inset 0 -4px 0 #0000001f}
+.ans{font:400 clamp(18px,2.3vw,28px)/1.05 "Lilita One",Nunito,sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p{flex:none;align-self:stretch;display:grid;place-items:center;min-width:clamp(58px,7vw,84px);background:var(--red);color:#fff;font:400 clamp(24px,3vw,36px)/1 "Lilita One",Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.blank{height:clamp(58px,7.5vw,78px);border-radius:14px;background:#0b2a1c;box-shadow:inset 0 3px 0 #00000055}
+.strikes{display:flex;justify-content:center;gap:10px;margin:14px 0 0}
+.sx{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:400 40px/1 "Lilita One",Nunito,sans-serif;color:#ffffff22;border:3px solid #ffffff22}
+.sx.on{color:#fff;background:var(--red);border-color:#ff8a95}
+.host{margin-top:18px;display:grid;gap:10px;background:#00000030;border:2px solid #ffffff18;border-radius:20px;padding:14px}
+.hl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hl .lab{font-size:15px;font-weight:800;color:var(--soft);margin-right:2px}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;border:2px solid #ffffff33}
+.seg button{min-height:40px;min-width:48px;border:0;background:transparent;font-weight:800}
+.seg button.on{background:var(--gold);color:var(--dark)}
+select{min-height:44px;font-size:16px;border-radius:12px;border:2px solid #ffffff33;background:var(--bg2);padding:6px 10px;max-width:100%;flex:1 1 260px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:4px 0 0;padding:0;list-style:none}
+kbd{font:800 13px Nunito,sans-serif;background:#ffffff1c;border:1px solid #ffffff33;border-radius:6px;padding:1px 7px}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.xo{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:20;background:#00000055}
+.xo.show{display:grid}
+.xo div{display:flex;gap:2vw}
+.xo span{font:400 min(32vw,300px)/1 "Lilita One",Nunito,sans-serif;color:var(--red);-webkit-text-stroke:6px #fff;text-shadow:0 10px 30px #000}
+.ed{position:fixed;inset:0;z-index:30;background:#000000aa;display:grid;place-items:center;padding:16px}
+.ed[hidden]{display:none}
+.card{width:min(820px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--bg2);border:3px solid var(--gold2);border-radius:20px;padding:18px}
+.card h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 6px}
+.card p{margin:0 0 10px;color:var(--soft)}
+textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#04170f;border:2px solid #ffffff33;border-radius:12px;padding:12px;resize:vertical}
+.err{color:#ff9aa4;min-height:24px;font-weight:800}
+@media(max-width:600px){
+  .score{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bank{grid-column:1/-1;grid-row:1;grid-template-columns:auto auto auto;align-items:center;gap:12px;min-width:0;padding:8px 12px}
+  .team{padding:10px 8px}
+  .board{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none!important;padding:10px;gap:8px}
+  .blank{display:none}
+  .sx{width:44px;height:44px;font-size:32px}
+  .hbtns .btn{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){.in{transition:none}.team.buzz{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg id="garland" aria-hidden="true"></svg>
+  <div class="hrow">
+    <h1>The Great Christmas Survey</h1>
+    <div class="hbtns">
+      <button class="btn" id="bQs" type="button">Edit questions</button>
+      <button class="btn" id="bSnd" type="button">Sound on</button>
+      <button class="btn" id="bFs" type="button">Full screen</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="score" aria-label="Scores">
+    <div class="team" id="t0">
+      <input id="n0" aria-label="Left team name" maxlength="28">
+      <div class="pts" id="s0">0</div>
+      <div class="badge" id="b0"></div>
+      <div class="trow">
+        <button class="sm" data-adj="0,-5" type="button" aria-label="Subtract 5">−5</button>
+        <button class="sm" data-ctl="0" type="button">Give control</button>
+        <button class="sm" data-adj="0,5" type="button" aria-label="Add 5">+5</button>
+      </div>
+    </div>
+    <div class="bank" aria-live="polite">
+      <div class="lbl">Points on the board</div>
+      <div class="bnum" id="bank">0</div>
+      <div class="mult" id="multTxt">Single points</div>
+    </div>
+    <div class="team" id="t1">
+      <input id="n1" aria-label="Right team name" maxlength="28">
+      <div class="pts" id="s1">0</div>
+      <div class="badge" id="b1"></div>
+      <div class="trow">
+        <button class="sm" data-adj="1,-5" type="button" aria-label="Subtract 5">−5</button>
+        <button class="sm" data-ctl="1" type="button">Give control</button>
+        <button class="sm" data-adj="1,5" type="button" aria-label="Add 5">+5</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="qbox">
+    <span class="rnd" id="rnd">Round 1</span>
+    <p class="q" id="qtext"></p>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="board" id="board" aria-label="Answer board"></section>
+  <div class="strikes" id="strikes" aria-label="Strikes"></div>
+
+  <section class="host" aria-label="Host controls">
+    <div class="hl">
+      <button class="btn red" id="bStrike" type="button">Wrong answer (X)</button>
+      <button class="btn gold" id="bAw0" type="button">Award left</button>
+      <button class="btn gold" id="bAw1" type="button">Award right</button>
+      <button class="btn" id="bAll" type="button">Reveal the rest</button>
+      <button class="btn" id="bNext" type="button">Next question</button>
+      <button class="btn" id="bUndo" type="button">Undo</button>
+    </div>
+    <div class="hl">
+      <span class="lab">Points</span>
+      <div class="seg" id="mult"><button data-m="1" type="button">×1</button><button data-m="2" type="button">×2</button><button data-m="3" type="button">×3</button></div>
+      <button class="btn" id="bBuzz" type="button">Clear buzzers</button>
+      <select id="pick" aria-label="Jump to a question"></select>
+      <button class="btn" id="bNew" type="button">New game</button>
+    </div>
+    <ul class="keys">
+      <li><kbd>1</kbd>–<kbd>8</kbd> reveal answer</li>
+      <li><kbd>X</kbd> wrong answer</li>
+      <li><kbd>Q</kbd> left team buzzes</li>
+      <li><kbd>P</kbd> right team buzzes</li>
+      <li><kbd>N</kbd> next question</li>
+      <li><kbd>Z</kbd> undo</li>
+    </ul>
+  </section>
+  <p class="note">The point values are our best guesses, not results from a real survey. Change any question or answer under Edit questions.</p>
+</main>
+
+<div class="xo" id="xo" aria-hidden="true"><div></div></div>
+
+<div class="ed" id="ed" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="edT">
+    <h2 id="edT">Edit questions</h2>
+    <p>Put the question on the first line, then one answer per line as <b>answer | points</b>. You can have up to 8 answers. Leave a blank line between questions.</p>
+    <textarea id="edTx" spellcheck="false"></textarea>
+    <div class="err" id="edErr"></div>
+    <div class="hl">
+      <button class="btn gold" id="edSave" type="button">Save and start over</button>
+      <button class="btn" id="edDef" type="button">Restore the built-in questions</button>
+      <button class="btn" id="edX" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const DEF=[
+ {q:"Name something people put on top of a Christmas tree",a:[["Star",42],["Angel",30],["Bow",8],["Snowflake",6],["Santa hat",5],["Cross",4],["Nothing, it's crooked",3]]},
+ {q:"Name someone in the Nativity story",a:[["Mary",30],["Joseph",22],["Baby Jesus",18],["Wise Men",12],["Shepherds",9],["Angel Gabriel",5],["Innkeeper",4]]},
+ {q:"Name a Christmas carol you'd sing at church",a:[["Silent Night",34],["O Come, All Ye Faithful",18],["Joy to the World",16],["Hark! The Herald Angels Sing",12],["O Holy Night",10],["Away in a Manger",6],["The First Noel",4]]},
+ {q:"Name a dish you're sure to find at a church potluck",a:[["Casserole",30],["Ham",20],["Deviled eggs",15],["Mac and cheese",12],["Jell-O salad",10],["Rolls",8],["Sweet tea",5]]},
+ {q:"Name an animal you'd see in a manger scene",a:[["Sheep",34],["Donkey",28],["Cow",18],["Camel",12],["Ox",5],["Goat",3]]},
+ {q:"Name a Christmas cookie",a:[["Sugar cookie",32],["Gingerbread",24],["Chocolate chip",14],["Snickerdoodle",10],["Peanut butter blossom",9],["Shortbread",6],["Spritz",5]]},
+ {q:"Name something people lose during the holidays",a:[["Their patience",22],["Keys",20],["Gift receipts",18],["The tape",14],["Scissors",10],["Their diet",9],["Where they hid the gifts",7]]},
+ {q:"Name a reason someone might nod off during the Christmas Eve service",a:[["Ate too much",34],["Up late wrapping",22],["Long sermon",16],["Warm sanctuary",12],["Kids woke them early",8],["Soft candlelight",8]]},
+ {q:"Name something you'd find in a Christmas stocking",a:[["Candy",36],["Orange",18],["Socks",14],["Gift card",12],["Small toy",10],["Coal",6],["Toothbrush",4]]},
+ {q:"Name a book of the Bible people read at Christmas",a:[["Luke",48],["Matthew",26],["Isaiah",16],["John",6],["Micah",4]]},
+ {q:"Name something that makes it really feel like Christmas",a:[["Lights",28],["The tree",22],["Snow",15],["Christmas music",12],["Baking cookies",10],["Family together",8],["Candlelight service",5]]},
+ {q:"Name a gift the Wise Men brought",a:[["Gold",40],["Frankincense",33],["Myrrh",27]]},
+ {q:"Name a Christmas movie the whole family can watch",a:[["It's a Wonderful Life",25],["Home Alone",22],["Elf",18],["A Christmas Story",15],["A Charlie Brown Christmas",10],["Miracle on 34th Street",6],["The Polar Express",4]]},
+ {q:"Name something people do to recover after Christmas Day",a:[["Take a nap",30],["Return gifts",20],["Eat leftovers",18],["Start a diet",14],["Take down decorations",10],["Watch football",8]]},
+ {q:"Name a job someone might volunteer for at the church Christmas program",a:[["Usher",26],["Sing in the choir",22],["Run sound or lights",16],["Bake treats",14],["Wrangle the kids",12],["Play a shepherd",10]]}
+];
+const KEY="gcs-questions";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S, hist=[], sound=true, ac=null, xoT=0, newT=0;
+
+function savedQs(){try{const t=localStorage.getItem(KEY);if(t){const v=JSON.parse(t);if(Array.isArray(v)&&v.length)return v}}catch(e){}return null}
+function fresh(qs){return{teams:[{name:"Group One",score:0},{name:"Group Two",score:0}],qs:qs||savedQs()||clone(DEF),qi:0,round:1,played:[],rev:[],strikes:0,bank:0,awarded:false,control:null,buzz:null,mult:1,over:false}}
+function roundReset(){S.rev=[];S.strikes=0;S.bank=0;S.awarded=false;S.control=null;S.buzz=null;S.mult=S.round>=6?3:S.round>=4?2:1}
+function push(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+const cur=()=>S.qs[S.qi];
+const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
+
+/* sound */
+function tone(f,d,type,vol,at){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sDing=()=>{tone(988,.35,"sine",.3);tone(1319,.6,"sine",.25,.12)};
+const sBuzz=()=>{tone(98,.7,"sawtooth",.25);tone(104,.7,"square",.12)};
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.45,"triangle",.25,i*.11));
+const sBell=()=>{tone(1568,.4,"sine",.22);tone(2093,.5,"sine",.12,.05)};
+
+/* garland */
+const gl=$("garland");
+function drawGarland(){const W=gl.clientWidth||800,H=46,span=W<520?110:170,n=Math.max(2,Math.round(W/span)),sw=W/n;const cols=["#d62839","#f2c14e","#5fd38d","#fff8ec","#59b6ff"];let path="M0 6",bulbs="",k=0;for(let i=0;i<n;i++){const x0=i*sw,x1=x0+sw,cx=x0+sw/2;path+=` Q${cx} 34 ${x1} 6`;for(const t of[.2,.5,.8]){const x=(1-t)**2*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)**2*6+2*(1-t)*t*34+t*t*6,c=cols[k++%cols.length],r=(t-.5)*40;bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"><circle cy="12" r="11" fill="${c}" opacity=".22"/><rect x="-3.5" y="-1" width="7" height="6" rx="1.5" fill="#2b2b2b"/><ellipse cy="12" rx="5.5" ry="8" fill="${c}"/><ellipse cx="-1.8" cy="9" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`}}gl.setAttribute("viewBox",`0 0 ${W} ${H}`);gl.innerHTML=`<path d="${path}" fill="none" stroke="#123b28" stroke-width="2.5"/>${bulbs}`}
+const glRO=new ResizeObserver(drawGarland);glRO.observe(gl);
+
+/* board */
+function buildBoard(){const a=cur().a,n=a.length+(a.length%2),b=$("board");b.style.gridTemplateRows=`repeat(${Math.max(1,n/2)},auto)`;let h="";for(let i=0;i<n;i++){if(i>=a.length){h+=`<div class="blank"></div>`;continue}h+=`<button class="tile" type="button" data-i="${i}" aria-label="Answer ${i+1}"><span class="in"><span class="face back g${(i+Math.floor(i/2))%2}"><span class="tag">${i+1}</span></span><span class="face front"><span class="ans">${esc(a[i][0])}</span><span class="p">${esc(a[i][1])}</span></span></span></button>`}b.innerHTML=h;syncTiles()}
+function syncTiles(){document.querySelectorAll(".tile").forEach(t=>{const i=+t.dataset.i,o=S.rev.includes(i);t.classList.toggle("open",o);t.setAttribute("aria-label",o?`${cur().a[i][0]}, ${cur().a[i][1]} points`:`Answer ${i+1}, hidden`)})}
+
+function message(){const c=S.control,o=c==null?null:1-c;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Play one more question to break it.":`${nm(a.score>b.score?0:1)} wins! Merry Christmas, everyone.`}if(S.awarded)return"Points awarded. Reveal the rest if you like, then go to the next question.";if(S.strikes>=3&&c!=null)return`Three strikes! ${nm(o)} can huddle and steal with one answer.`;if(S.strikes>=3)return"Three strikes. Give control to a team, or award the points.";if(c==null&&S.buzz!=null)return`${nm(S.buzz)} buzzed in first!`;if(c==null)return"Face-off: one player from each group. First to buzz gets to answer.";if(S.rev.length===cur().a.length)return`Board cleared! Award the points to ${nm(c)}.`;return`${nm(c)} is playing. ${3-S.strikes} ${3-S.strikes===1?"strike":"strikes"} left.`}
+
+function render(){for(let i=0;i<2;i++){const inp=$("n"+i);if(document.activeElement!==inp)inp.value=S.teams[i].name;$("s"+i).textContent=S.teams[i].score;$("t"+i).classList.toggle("ctrl",S.control===i);$("b"+i).textContent=S.control===i?"Playing this round":S.buzz===i?"Buzzed in first":"";$("bAw"+i).textContent=`Award to ${nm(i)}`;$("bAw"+i).disabled=S.awarded||S.bank===0}
+$("bank").textContent=S.awarded?0:S.bank*S.mult;$("multTxt").textContent=S.mult===1?"Single points":S.mult===2?`Double points (${S.bank} × 2)`:`Triple points (${S.bank} × 3)`;
+$("rnd").textContent=`Round ${S.round}`+(S.mult===2?", double points":S.mult===3?", triple points":"");$("qtext").textContent=cur().q;$("msg").textContent=message();
+$("strikes").innerHTML=[0,1,2].map(i=>`<span class="sx${i<S.strikes?" on":""}">X</span>`).join("");
+document.querySelectorAll("#mult button").forEach(b=>b.classList.toggle("on",+b.dataset.m===S.mult));
+$("pick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
+$("bUndo").disabled=!hist.length;$("bStrike").disabled=S.awarded||S.strikes>=3;syncTiles()}
+
+/* actions */
+function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;push();S.rev.push(i);if(!S.awarded)S.bank+=+a[i][1]||0;sDing();render()}
+function showX(n){const x=$("xo");x.firstElementChild.innerHTML="<span>X</span>".repeat(n);x.classList.add("show");clearTimeout(xoT);xoT=setTimeout(()=>x.classList.remove("show"),1100)}
+function strike(){if(S.awarded||S.strikes>=3)return;push();S.strikes++;sBuzz();showX(S.strikes);render()}
+function award(t){if(S.awarded||S.bank===0)return;push();S.teams[t].score+=S.bank*S.mult;S.awarded=true;sWin();render()}
+function revealAll(){const a=cur().a;if(S.rev.length===a.length)return;push();a.forEach((_,i)=>{if(!S.rev.includes(i))S.rev.push(i)});sBell();render()}
+function next(){push();if(!S.played.includes(S.qi))S.played.push(S.qi);const n=S.qs.length;let j=-1;for(let k=1;k<=n;k++){const c=(S.qi+k)%n;if(!S.played.includes(c)){j=c;break}}if(j<0){S.over=true;sWin();render();return}S.over=false;S.qi=j;S.round++;roundReset();buildBoard();render()}
+function pick(i){if(i===S.qi)return;push();S.qi=i;S.over=false;roundReset();buildBoard();render()}
+function buzz(t){if(S.buzz!=null||S.control!=null||S.awarded)return;push();S.buzz=t;tone(660,.25,"square",.18);tone(880,.3,"square",.14,.12);const el=$("t"+t);el.classList.remove("buzz");void el.offsetWidth;el.classList.add("buzz");render()}
+function undo(){const s=hist.pop();if(!s)return;const q=S.qi,qs=S.qs.length;S=JSON.parse(s);if(S.qi!==q||S.qs.length!==qs)buildBoard();render()}
+
+/* events */
+$("board").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)reveal(+t.dataset.i)});
+$("bStrike").onclick=strike;$("bAw0").onclick=()=>award(0);$("bAw1").onclick=()=>award(1);$("bAll").onclick=revealAll;$("bNext").onclick=next;$("bUndo").onclick=undo;
+$("bBuzz").onclick=()=>{push();S.buzz=null;render()};
+$("pick").onchange=e=>pick(+e.target.value);
+$("mult").onclick=e=>{const b=e.target.closest("button");if(!b)return;push();S.mult=+b.dataset.m;render()};
+document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>{const[t,d]=b.dataset.adj.split(",").map(Number);push();S.teams[t].score=Math.max(0,S.teams[t].score+d);render()});
+document.querySelectorAll("[data-ctl]").forEach(b=>b.onclick=()=>{push();S.control=+b.dataset.ctl;render()});
+for(let i=0;i<2;i++)$("n"+i).addEventListener("input",e=>{S.teams[i].name=e.target.value;render()});
+$("bSnd").onclick=()=>{sound=!sound;$("bSnd").textContent=sound?"Sound on":"Sound off"};
+$("bFs").onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const p=d.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+$("bNew").onclick=()=>{const b=$("bNew");if(!newT){b.textContent="Click again to reset scores";newT=setTimeout(()=>{newT=0;b.textContent="New game"},3500);return}clearTimeout(newT);newT=0;b.textContent="New game";push();const names=S.teams.map(t=>t.name);S=fresh(S.qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset();buildBoard();render()};
+
+/* editor */
+const ser=qs=>qs.map(q=>[q.q,...q.a.map(a=>`${a[0]} | ${a[1]}`)].join("\n")).join("\n\n");
+function parse(txt){const blocks=txt.split(/\n\s*\n/).map(b=>b.split("\n").map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);if(!blocks.length)throw"Add at least one question.";return blocks.map((b,bi)=>{const q=b[0],a=b.slice(1).map(l=>{const m=l.match(/^(.+?)\s*[|,]\s*(\d+)$/);if(!m)throw`Question ${bi+1}: “${l}” needs to look like answer | points.`;return[m[1],+m[2]]});if(!a.length)throw`Question ${bi+1} has no answers.`;if(a.length>8)throw`Question ${bi+1} has ${a.length} answers; the board holds 8.`;a.sort((x,y)=>y[1]-x[1]);return{q,a}})}
+function openEd(){$("edTx").value=ser(S.qs);$("edErr").textContent="";$("ed").hidden=false;$("edTx").focus()}
+const closeEd=()=>{$("ed").hidden=true;$("bQs").focus()};
+$("bQs").onclick=openEd;$("edX").onclick=closeEd;
+$("ed").addEventListener("click",e=>{if(e.target.id==="ed")closeEd()});
+$("edDef").onclick=()=>{$("edTx").value=ser(DEF);$("edErr").textContent="Built-in questions loaded. Press Save to use them."};
+$("edSave").onclick=()=>{let qs;try{qs=parse($("edTx").value)}catch(err){$("edErr").textContent=err;return}try{localStorage.setItem(KEY,JSON.stringify(qs))}catch(e){}push();const names=S.teams.map(t=>t.name);S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset();buildBoard();render();closeEd()};
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden){closeEd();return}const tg=e.target.tagName;if(!$("ed").hidden||tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(/^[1-8]$/.test(k))reveal(+k-1);else if(k==="x")strike();else if(k==="q")buzz(0);else if(k==="p")buzz(1);else if(k==="n")next();else if(k==="z")undo();else return;e.preventDefault()});
+
+function start(d){S=d&&d.teams&&d.qs?d:fresh();if(!d||!d.teams)roundReset();buildBoard();render();window.claude?.hot?.snapshot?.(()=>S)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
