@@ -16,4 +16,13 @@ Open `index.html` in any web browser. It works offline except for the fonts. For
 **Undo** (**Z**) takes back any mistake. **−5** and **+5** fix a score by hand. Click **New game** twice to reset the scores.
 
 ## Questions
-The game has 15 built-in Christmas and church questions. The point values are best guesses, not real survey results. Click **Edit questions** to change them. Put each question on its own line, then one answer per line as `answer | points`, with a blank line between questions. Your edits are saved in that browser.
+The 14 built-in questions use real, published survey results. Every answer and point value comes from one of these polls:
+- **YouGov** (December 2020, 1,200 US adults): favorite Christmas song, most disliked Christmas song, favorite Christmas movie
+- **YouGov** (December 2025, about 1,100 US adults per survey): tree toppers, when trees go up and come down, finding out about Santa, kids' Santa traditions, holiday plans, holiday travel
+- **Pew Research Center** (December 2013, 977 US adults, answers in their own words): what people most look forward to about Christmas, and what they like least
+- **Lifeway Research** (2023, 1,004 Protestant pastors): Christmas events churches plan
+- **Monmouth University Poll** (December 2023, 803 US adults): favorite Christmas cookie
+
+On polls where people could pick several answers, the percentages were scaled so the board adds up to about 100. The game's **Survey sources** button lists every question with its poll, the original percentages and a link.
+
+Click **Edit questions** to change them. Put each question on its own line, then one answer per line as `answer | points`, with a blank line between questions. A line starting with `Source:` appears under the question. Your edits are saved in that browser.

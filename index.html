@@ -55,6 +55,8 @@ main{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px) 28px}
 .qbox{text-align:center;margin:18px auto 14px;max-width:960px}
 .rnd{display:inline-block;font-weight:800;font-size:15px;color:var(--dark);background:var(--gold);border-radius:999px;padding:3px 14px}
 .q{font:400 clamp(24px,3.4vw,40px)/1.12 "Lilita One",Nunito,sans-serif;margin:10px 0 6px;text-wrap:balance}
+.src{font-size:14px;color:var(--soft);margin:0 0 6px}
+.src a{color:var(--gold)}
 .msg{min-height:26px;font-size:17px;color:var(--soft);margin:0}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px;padding:14px;border-radius:24px;background:#04170f;border:4px solid var(--gold2);box-shadow:inset 0 0 0 3px #00000055,0 10px 0 #04170f88}
 .tile{all:unset;display:block;position:relative;height:clamp(58px,7.5vw,78px);cursor:pointer;border-radius:14px;overflow:hidden;background:#04170f}
@@ -93,6 +95,15 @@ kbd{font:800 13px Nunito,sans-serif;background:#ffffff1c;border:1px solid #fffff
 .card{width:min(820px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--bg2);border:3px solid var(--gold2);border-radius:20px;padding:18px}
 .card h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 6px}
 .card p{margin:0 0 10px;color:var(--soft)}
+.sq{border-top:1px solid #ffffff26;padding:12px 0}
+.sq h3{font:400 21px/1.2 "Lilita One",Nunito,sans-serif;margin:0 0 4px}
+.sq p{margin:0 0 6px;font-size:15px}
+.sq a{color:var(--gold);overflow-wrap:anywhere}
+.sq table{width:100%;border-collapse:collapse;font-size:15px}
+.sq td,.sq th{padding:3px 6px;border-bottom:1px solid #ffffff14;text-align:left}
+.sq table{table-layout:fixed}
+.sq th.n,.sq td.n{width:7.5em}
+.sq .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#04170f;border:2px solid #ffffff33;border-radius:12px;padding:12px;resize:vertical}
 .err{color:#ff9aa4;min-height:24px;font-weight:800}
 @media(max-width:600px){
@@ -115,6 +126,7 @@ textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#
   <div class="hrow">
     <h1>Christmas Feud</h1>
     <div class="hbtns">
+      <button class="btn" id="bSrc" type="button">Survey sources</button>
       <button class="btn" id="bQs" type="button">Edit questions</button>
       <button class="btn" id="bSnd" type="button">Sound on</button>
       <button class="btn" id="bFs" type="button">Full screen</button>
@@ -153,6 +165,7 @@ textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#
   <section class="qbox">
     <span class="rnd" id="rnd">Round 1</span>
     <p class="q" id="qtext"></p>
+    <p class="src" id="qsrc"></p>
     <p class="msg" id="msg" aria-live="polite"></p>
   </section>
 
@@ -184,15 +197,24 @@ textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#
       <li><kbd>Z</kbd> undo</li>
     </ul>
   </section>
-  <p class="note">The point values are our best guesses, not results from a real survey. Change any question or answer under Edit questions.</p>
+  <p class="note">Every answer and point value comes from a published poll of real people: YouGov, Pew Research Center, Lifeway Research or Monmouth University. Click Survey sources for the details.</p>
 </main>
 
 <div class="xo" id="xo" aria-hidden="true"><div></div></div>
 
+<div class="ed" id="srcs" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="srcT">
+    <h2 id="srcT" tabindex="-1">Survey sources</h2>
+    <p>Each question comes from a published poll. Points match the poll's percentages. For polls where people could pick several answers, the percentages were scaled so the board adds up to about 100. The poll's original number is in the right column.</p>
+    <div id="srcList"></div>
+    <div class="hl"><button class="btn" id="srcX" type="button">Close</button></div>
+  </div>
+</div>
+
 <div class="ed" id="ed" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="edT">
     <h2 id="edT">Edit questions</h2>
-    <p>Put the question on the first line, then one answer per line as <b>answer | points</b>. You can have up to 8 answers. Leave a blank line between questions.</p>
+    <p>Put the question on the first line, then one answer per line as <b>answer | points</b>. You can have up to 8 answers. An optional line starting <b>Source:</b> shows under the question. Leave a blank line between questions.</p>
     <textarea id="edTx" spellcheck="false"></textarea>
     <div class="err" id="edErr"></div>
     <div class="hl">
@@ -206,23 +228,22 @@ textarea{width:100%;min-height:46vh;font-size:16px;line-height:1.45;background:#
 <script>
 {
 const DEF=[
- {q:"Name something people put on top of a Christmas tree",a:[["Star",42],["Angel",30],["Bow",8],["Snowflake",6],["Santa hat",5],["Cross",4],["Nothing, it's crooked",3]]},
- {q:"Name someone in the Nativity story",a:[["Mary",30],["Joseph",22],["Baby Jesus",18],["Wise Men",12],["Shepherds",9],["Angel Gabriel",5],["Innkeeper",4]]},
- {q:"Name a Christmas carol you'd sing at church",a:[["Silent Night",34],["O Come, All Ye Faithful",18],["Joy to the World",16],["Hark! The Herald Angels Sing",12],["O Holy Night",10],["Away in a Manger",6],["The First Noel",4]]},
- {q:"Name a dish you're sure to find at a church potluck",a:[["Casserole",30],["Ham",20],["Deviled eggs",15],["Mac and cheese",12],["Jell-O salad",10],["Rolls",8],["Sweet tea",5]]},
- {q:"Name an animal you'd see in a manger scene",a:[["Sheep",34],["Donkey",28],["Cow",18],["Camel",12],["Ox",5],["Goat",3]]},
- {q:"Name a Christmas cookie",a:[["Sugar cookie",32],["Gingerbread",24],["Chocolate chip",14],["Snickerdoodle",10],["Peanut butter blossom",9],["Shortbread",6],["Spritz",5]]},
- {q:"Name something people lose during the holidays",a:[["Their patience",22],["Keys",20],["Gift receipts",18],["The tape",14],["Scissors",10],["Their diet",9],["Where they hid the gifts",7]]},
- {q:"Name a reason someone might nod off during the Christmas Eve service",a:[["Ate too much",34],["Up late wrapping",22],["Long sermon",16],["Warm sanctuary",12],["Kids woke them early",8],["Soft candlelight",8]]},
- {q:"Name something you'd find in a Christmas stocking",a:[["Candy",36],["Orange",18],["Socks",14],["Gift card",12],["Small toy",10],["Coal",6],["Toothbrush",4]]},
- {q:"Name a book of the Bible people read at Christmas",a:[["Luke",48],["Matthew",26],["Isaiah",16],["John",6],["Micah",4]]},
- {q:"Name something that makes it really feel like Christmas",a:[["Lights",28],["The tree",22],["Snow",15],["Christmas music",12],["Baking cookies",10],["Family together",8],["Candlelight service",5]]},
- {q:"Name a gift the Wise Men brought",a:[["Gold",40],["Frankincense",33],["Myrrh",27]]},
- {q:"Name a Christmas movie the whole family can watch",a:[["It's a Wonderful Life",25],["Home Alone",22],["Elf",18],["A Christmas Story",15],["A Charlie Brown Christmas",10],["Miracle on 34th Street",6],["The Polar Express",4]]},
- {q:"Name something people do to recover after Christmas Day",a:[["Take a nap",30],["Return gifts",20],["Eat leftovers",18],["Start a diet",14],["Take down decorations",10],["Watch football",8]]},
- {q:"Name a job someone might volunteer for at the church Christmas program",a:[["Usher",26],["Sing in the choir",22],["Run sound or lights",16],["Bake treats",14],["Wrangle the kids",12],["Play a shepherd",10]]}
+ {q:"We asked Americans: what's your favorite Christmas cookie?",a:[["Frosted sugar cookie", 32, 32], ["Gingerbread", 12, 12], ["Chocolate chip", 11, 11], ["Snickerdoodle", 6, 6], ["Butter cookie", 4, 4], ["Peanut butter", 4, 4], ["Chocolate", 4, 4], ["German spiced", 3, 3]],s:"Monmouth University poll of 803 US adults, Nov 30–Dec 4, 2023",u:"https://www.monmouth.edu/polling-institute/documents/monmouthpoll_us_120723.pdf/",n:"Asked of the 47% who have a favorite cookie. Fruit and nut (3%) tied with German spiced but didn't fit on the board."},
+ {q:"We asked Americans: what's your favorite Christmas movie?",a:[["Home Alone", 15, 15], ["It's a Wonderful Life", 12, 12], ["Christmas Vacation", 12, 12], ["Elf", 12, 12], ["A Christmas Story", 11, 11]],s:"YouGov poll of 1,200 US adults, December 2020",u:"https://yougov.com/en-us/articles/33425-favorite-christmas-holiday-movie-poll",n:"YouGov published the top five of the ten movies it tested."},
+ {q:"We asked Americans: what do you most look forward to about Christmas?",a:[["Time with family and friends", 69, 69], ["Church and worship", 11, 11], ["Happy people and kids", 7, 7], ["The Christmas spirit", 4, 4], ["Gifts", 4, 4], ["Nothing, or when it's over", 4, 4], ["Time off to rest", 3, 3], ["Acts of kindness", 3, 3]],s:"Pew Research Center poll of 977 US adults, December 3–8, 2013",u:"https://www.pewresearch.org/religion/2013/12/18/celebrating-christmas-and-the-holidays-then-and-now/",n:"People answered in their own words, the same way a game-show survey works."},
+ {q:"We asked Americans: what's your favorite Christmas song?",a:[["Silent Night", 13, 13], ["All I Want for Christmas Is You", 13, 13], ["O Holy Night", 12, 12], ["Jingle Bell Rock", 12, 12], ["White Christmas", 10, 10], ["Carol of the Bells", 7, 7], ["The Christmas Song", 7, 7], ["Mary, Did You Know?", 7, 7]],s:"YouGov poll of 1,200 US adults, December 2020",u:"https://yougov.com/en-us/articles/33460-favorite-christmas-holiday-song-poll",n:"The top 8 of the 10 songs tested. Little Drummer Boy (6%) and Jingle Bells (3%) didn't fit on the board."},
+ {q:"We asked pastors: name an event your church plans for Christmas",a:[["Christmas Eve service", 21, 81], ["Service project, like Angel Tree", 17, 66], ["Kids or youth party", 17, 65], ["Children's musical or play", 13, 49], ["Christmas Day service", 11, 41], ["Christmas concert", 10, 39], ["Adult musical or drama", 10, 38], ["Live nativity", 3, 10]],s:"Lifeway Research phone survey of 1,004 Protestant pastors, Aug 29–Sept 20, 2023",u:"https://research.lifeway.com/2023/12/05/pastors-planning-several-christmas-events-churchgoers-say-they-enjoy/",n:"Pastors could pick every event they planned, so the poll's percentages add up to more than 100. The points are scaled to add up to about 100."},
+ {q:"We asked Americans: what do you like least about the Christmas season?",a:[["Commercialism", 33, 33], ["The cost of it all", 22, 22], ["Shopping and crowds", 10, 10], ["Losing the focus on Christ", 6, 6], ["It's over too fast", 6, 6], ["Winter weather", 3, 3], ["Decorations up too early", 3, 3], ["Being too busy", 3, 3]],s:"Pew Research Center poll of 977 US adults, December 3–8, 2013",u:"https://www.pewresearch.org/religion/2013/12/18/celebrating-christmas-and-the-holidays-then-and-now/",n:"People answered in their own words. The top 8 answers are shown."},
+ {q:"We asked Americans: which Christmas song do you dislike the most?",a:[["Grandma Got Run Over by a Reindeer", 17, 17], ["I Want a Hippopotamus for Christmas", 15, 15], ["Santa Baby", 8, 8], ["I Saw Mommy Kissing Santa Claus", 6, 6], ["Baby, It's Cold Outside", 5, 5]],s:"YouGov poll of 1,200 US adults, December 2020",u:"https://yougov.com/en-us/articles/33460-favorite-christmas-holiday-song-poll",n:"YouGov published the top five."},
+ {q:"We asked Americans with a tree: when do you take it down?",a:[["First week of January", 47, 47], ["Later in January", 24, 24], ["Before New Year's Day", 20, 20], ["Christmas Day", 1, 1], ["Never", 1, 1]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of people who planned to have a tree."},
+ {q:"We asked Americans: how did you find out the truth about Santa?",a:[["Figured it out myself", 41, 41], ["A friend or classmate", 15, 15], ["A parent", 11, 11], ["A brother or sister", 11, 11]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of people who ever believed in Santa."},
+ {q:"We asked parents: name a Santa tradition your kids will do this year",a:[["Hang a stocking", 23, 56], ["Leave out cookies and milk", 22, 55], ["Visit Santa", 19, 46], ["Leave food for the reindeer", 18, 44], ["Write a letter to Santa", 18, 44]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of parents of children under 18. Parents could pick several, so the points are scaled to add up to 100."},
+ {q:"We asked Americans: name something you'll do this holiday season",a:[["Listen to Christmas music", 16, 75], ["Watch a Christmas movie", 15, 72], ["Look at Christmas lights", 15, 70], ["Exchange presents", 15, 70], ["Drink hot chocolate", 14, 67], ["Decorate a tree", 14, 66], ["Put up lights", 12, 56]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"People could pick several, so the points are scaled to add up to about 100."},
+ {q:"We asked Americans with a tree: when do you put it up?",a:[["First week of December", 30, 30], ["Thanksgiving weekend", 28, 28], ["Mid-December", 19, 19], ["Before Thanksgiving", 18, 18], ["Christmas Eve or Day", 1, 1]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of people who planned to have a tree. Thanksgiving weekend means between Thanksgiving and December 1. Mid-December means from the second week of December to Christmas Eve."},
+ {q:"We asked Americans with a tree: what goes on top?",a:[["A star", 47, 47], ["An angel", 18, 18], ["Nothing", 9, 9]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of people who planned to have a tree. Another 16% said something else."},
+ {q:"We asked holiday travelers: how will you get there?",a:[["Car", 59, 69], ["Plane", 34, 40], ["Train", 4, 5], ["Boat", 3, 3]],s:"YouGov polls of about 1,100 US adults each, December 1–5, 2025",u:"https://yougov.com/en-us/articles/53715-all-i-want-for-christmas-is-data-on-americans-holiday-traditions-trees-and-travel-plans",n:"Asked of the 20% traveling for the holidays. Travelers could pick more than one, so the points are scaled to add up to 100."}
 ];
-const KEY="gcs-questions";
+const KEY="gcs-questions-v2";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -255,7 +276,7 @@ function message(){const c=S.control,o=c==null?null:1-c;if(S.over){const[a,b]=S.
 
 function render(){for(let i=0;i<2;i++){const inp=$("n"+i);if(document.activeElement!==inp)inp.value=S.teams[i].name;$("s"+i).textContent=S.teams[i].score;$("t"+i).classList.toggle("ctrl",S.control===i);$("b"+i).textContent=S.control===i?"Playing this round":S.buzz===i?"Buzzed in first":"";$("bAw"+i).textContent=`Award to ${nm(i)}`;$("bAw"+i).disabled=S.awarded||S.bank===0}
 $("bank").textContent=S.awarded?0:S.bank*S.mult;$("multTxt").textContent=S.mult===1?"Single points":S.mult===2?`Double points (${S.bank} × 2)`:`Triple points (${S.bank} × 3)`;
-$("rnd").textContent=`Round ${S.round}`+(S.mult===2?", double points":S.mult===3?", triple points":"");$("qtext").textContent=cur().q;$("msg").textContent=message();
+$("rnd").textContent=`Round ${S.round}`+(S.mult===2?", double points":S.mult===3?", triple points":"");$("qtext").textContent=cur().q;$("qsrc").textContent=cur().s?`Survey: ${cur().s}`:"";$("msg").textContent=message();
 $("strikes").innerHTML=[0,1,2].map(i=>`<span class="sx${i<S.strikes?" on":""}">X</span>`).join("");
 document.querySelectorAll("#mult button").forEach(b=>b.classList.toggle("on",+b.dataset.m===S.mult));
 $("pick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
@@ -286,16 +307,19 @@ $("bFs").onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscre
 $("bNew").onclick=()=>{const b=$("bNew");if(!newT){b.textContent="Click again to reset scores";newT=setTimeout(()=>{newT=0;b.textContent="New game"},3500);return}clearTimeout(newT);newT=0;b.textContent="New game";push();const names=S.teams.map(t=>t.name);S=fresh(S.qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset();buildBoard();render()};
 
 /* editor */
-const ser=qs=>qs.map(q=>[q.q,...q.a.map(a=>`${a[0]} | ${a[1]}`)].join("\n")).join("\n\n");
-function parse(txt){const blocks=txt.split(/\n\s*\n/).map(b=>b.split("\n").map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);if(!blocks.length)throw"Add at least one question.";return blocks.map((b,bi)=>{const q=b[0],a=b.slice(1).map(l=>{const m=l.match(/^(.+?)\s*[|,]\s*(\d+)$/);if(!m)throw`Question ${bi+1}: “${l}” needs to look like answer | points.`;return[m[1],+m[2]]});if(!a.length)throw`Question ${bi+1} has no answers.`;if(a.length>8)throw`Question ${bi+1} has ${a.length} answers; the board holds 8.`;a.sort((x,y)=>y[1]-x[1]);return{q,a}})}
+const ser=qs=>qs.map(q=>[q.q,...(q.s?["Source: "+q.s]:[]),...q.a.map(a=>`${a[0]} | ${a[1]}`)].join("\n")).join("\n\n");
+function parse(txt){const blocks=txt.split(/\n\s*\n/).map(b=>b.split("\n").map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);if(!blocks.length)throw"Add at least one question.";return blocks.map((b,bi)=>{const q=b[0],sl=b.slice(1).find(l=>/^source:/i.test(l)),a=b.slice(1).filter(l=>!/^source:/i.test(l)).map(l=>{const m=l.match(/^(.+?)\s*[|,]\s*(\d+)$/);if(!m)throw`Question ${bi+1}: “${l}” needs to look like answer | points.`;return[m[1],+m[2]]});if(!a.length)throw`Question ${bi+1} has no answers.`;if(a.length>8)throw`Question ${bi+1} has ${a.length} answers; the board holds 8.`;a.sort((x,y)=>y[1]-x[1]);const o={q,a};if(sl)o.s=sl.replace(/^source:\s*/i,'');return o})}
 function openEd(){$("edTx").value=ser(S.qs);$("edErr").textContent="";$("ed").hidden=false;$("edTx").focus()}
 const closeEd=()=>{$("ed").hidden=true;$("bQs").focus()};
+function openSrc(){$("srcList").innerHTML=S.qs.map((q,i)=>`<div class="sq"><h3>${i+1}. ${esc(q.q)}</h3><p>${q.s?esc(q.s):"No source given"}${q.u?` · <a href="${esc(q.u)}" target="_blank" rel="noopener">read the poll</a>`:""}</p>${q.n?`<p>${esc(q.n)}</p>`:""}<div class="scroll"><table><thead><tr><th>Answer</th><th class="n">Points</th><th class="n">Poll result</th></tr></thead><tbody>${q.a.map(a=>`<tr><td>${esc(a[0])}</td><td class="n">${esc(a[1])}</td><td class="n">${a[2]!=null?esc(a[2])+"%":"–"}</td></tr>`).join("")}</tbody></table></div></div>`).join("");$("srcs").hidden=false;$("srcs").firstElementChild.scrollTop=0;$("srcT").focus({preventScroll:true})}
+const closeSrc=()=>{$("srcs").hidden=true;$("bSrc").focus()};
+$("bSrc").onclick=openSrc;$("srcX").onclick=closeSrc;$("srcs").addEventListener("click",e=>{if(e.target.id==="srcs")closeSrc()});
 $("bQs").onclick=openEd;$("edX").onclick=closeEd;
 $("ed").addEventListener("click",e=>{if(e.target.id==="ed")closeEd()});
 $("edDef").onclick=()=>{$("edTx").value=ser(DEF);$("edErr").textContent="Built-in questions loaded. Press Save to use them."};
 $("edSave").onclick=()=>{let qs;try{qs=parse($("edTx").value)}catch(err){$("edErr").textContent=err;return}try{localStorage.setItem(KEY,JSON.stringify(qs))}catch(e){}push();const names=S.teams.map(t=>t.name);S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset();buildBoard();render();closeEd()};
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden){closeEd();return}const tg=e.target.tagName;if(!$("ed").hidden||tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(/^[1-8]$/.test(k))reveal(+k-1);else if(k==="x")strike();else if(k==="q")buzz(0);else if(k==="p")buzz(1);else if(k==="n")next();else if(k==="z")undo();else return;e.preventDefault()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("srcs").hidden){closeSrc();return}if(e.key==="Escape"&&!$("ed").hidden){closeEd();return}if(!$("srcs").hidden)return;const tg=e.target.tagName;if(!$("ed").hidden||tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(/^[1-8]$/.test(k))reveal(+k-1);else if(k==="x")strike();else if(k==="q")buzz(0);else if(k==="p")buzz(1);else if(k==="n")next();else if(k==="z")undo();else return;e.preventDefault()});
 
 function start(d){S=d&&d.teams&&d.qs?d:fresh();if(!d||!d.teams)roundReset();buildBoard();render();window.claude?.hot?.snapshot?.(()=>S)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
