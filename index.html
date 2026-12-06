@@ -336,7 +336,17 @@ function garland(svg,W){const H=56,span=170,n=Math.max(2,Math.round(W/span)),sw=
 /* sound (TV only) */
 let ac=null;
 function tone(f,d,type,vol,at){if(!ac)return;try{const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
-const sDing=()=>{tone(988,.35,"sine",.3);tone(1319,.6,"sine",.25,.12)};
+const DINGV=1.05;
+/* game-show "correct answer" ding: a loud, bright electronic bell with a click on the tile flip, ringing about 1.5 seconds */
+function sDing(){if(!ac)return;try{const t=ac.currentTime+.01,end=t+1.7,
+comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=8;comp.attack.value=.001;comp.release.value=.15;comp.connect(ac.destination);
+const out=ac.createGain();out.gain.value=DINGV;out.connect(comp);
+const ws=ac.createWaveShaper(),n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=Math.tanh(x*2.5)}ws.curve=c;ws.oversample="4x";ws.connect(out);
+const nb=ac.createBuffer(1,Math.floor(ac.sampleRate*.06),ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length)**2;
+const nz=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();nz.buffer=nb;bp.type="bandpass";bp.frequency.value=3000;bp.Q.value=.7;ng.gain.value=.9;nz.connect(bp).connect(ng).connect(ws);nz.start(t);
+[[1175,"square",.32,1.1],[1175,"sine",.7,1.6],[1181,"sine",.4,1.5],[2350,"sine",.35,.9],[3525,"triangle",.25,.6],[4700,"sine",.15,.35],[587,"triangle",.3,.8]].forEach(([f,ty,v,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;
+if(ty==="square"){const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5000;o.connect(lp).connect(g)}else o.connect(g);
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(0.0001,t+d);g.connect(ws);o.start(t);o.stop(end)})}catch(e){}}
 /* game-show "wrong answer" buzzer: loud, harsh and rattly, about 1.2 seconds */
 function sBuzz(){if(!ac)return;try{const t=ac.currentTime+.01,D=1.15,end=t+D+.1,
 comp=ac.createDynamicsCompressor();comp.threshold.value=-8;comp.ratio.value=6;comp.attack.value=.002;comp.release.value=.1;comp.connect(ac.destination);
