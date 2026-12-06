@@ -25,10 +25,10 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 2. **Face-off:** read the question. One player from each group answers, and the better answer wins. Tap **Playing** for that group.
 3. When a group gives an answer on the board, tap it in the list. It flips open on the TV and the points go into the bank.
 4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If they get it right, award the bank to them. If they miss, tap **Steal missed (X)** and award it to the playing group.
-5. Tap **Award to …**, then **Reveal the rest** if you like, then **Next question**. The TV shows a "Round 2" screen.
+5. Tap **Award to …**, then **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows a "Round 2" screen.
 6. Rounds 4–5 are double points and round 6 on is triple. You can change that under **Game settings**.
 
-**Undo last step** fixes any mistake, and **−5/+5** adjusts a score. Under **Game settings** you can also hide the question from the TV, jump to any question, see the survey sources, edit questions, or start a new game (tap twice).
+The **Undo** button under the answers takes back the last thing you did and says what that was, such as "Undo: revealed “Gingerbread”". Tap it again to go back further. **−5/+5** adjusts a score. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
 
 ## Questions
 The 50 built-in questions use real, published survey results from US polls. Every answer and point value comes from one of these:
@@ -39,6 +39,6 @@ The 50 built-in questions use real, published survey results from US polls. Ever
 - **American Psychological Association / Harris Poll** (November 2023): holiday stress
 - **National Retail Federation** (October 2025): where people shop for the holidays
 
-On polls where people could pick several answers, the percentages were scaled so the board adds up to about 100. The game's **Survey sources** button lists every question with its poll, the original percentages and a link.
+On polls where people could pick several answers, the percentages were scaled so the board adds up to about 100. Sources aren't shown in the game. Each question's poll, link and original percentages are kept in `index.html`, in the `DEF` list.
 
-Click **Edit questions** to change them. Put each question on its own line, then one answer per line as `answer | points`, with a blank line between questions. A line starting with `Source:` appears under the question. Your edits are saved in that browser.
+Click **Edit questions** to change them. Put each question on its own line, then one answer per line as `answer | points`, with a blank line between questions. A line starting with `Source:` is kept as a note and isn't shown. Your edits are saved in that browser.
