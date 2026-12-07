@@ -28,7 +28,18 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 5. Tap **Award to …**, then **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows a "Round 2" screen.
 6. Rounds 4–5 are double points and round 6 on is triple. You can change that under **Game settings**.
 
-The **Undo** button under the answers takes back the last thing you did and says what that was, such as "Undo: revealed “Gingerbread”". Tap it again to go back further. **−5/+5** adjusts a score. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
+The **Undo** button under the answers takes back the last thing you did and says what that was, such as "Undo: revealed “Gingerbread”". Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
+
+### Lightning round
+
+When the main game ends (or whenever you like), tap **Start the lightning round** on the phone. One team sends up two players; the leading team is picked by default, and you can switch it.
+
+1. Send Player 2 out of the room. Tap **Start timer** (20 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
+2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with a ding for each hit and a buzzer for a miss.
+3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 25 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
+4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
+
+Undo works here too. **Back to the main game** returns to the regular board.
 
 ## Questions
 The 50 built-in questions are picked to start arguments: Die Hard, real vs. fake trees, colored vs. white lights, trees before Thanksgiving, regifting, eating snow. They use real, published survey results from US polls. Every answer and point value comes from one of these:

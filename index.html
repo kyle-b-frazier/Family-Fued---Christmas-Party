@@ -89,6 +89,21 @@ button{cursor:pointer}
 .ovw h2{font:400 150px/1 "Lilita One",Nunito,sans-serif;margin:0;color:var(--snow);text-shadow:0 7px 0 var(--red2)}
 .ovw p{font-size:34px;color:var(--soft);margin:22px 0 0}
 .ovw .big{font:400 72px/1.1 "Lilita One",Nunito,sans-serif;color:var(--gold);margin-top:30px}
+/* lightning round on the TV */
+.tlr{position:absolute;left:60px;right:60px;top:272px;bottom:22px;display:grid;grid-template-rows:118px minmax(0,1fr);gap:12px}
+.lrtop{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;gap:30px}
+.lrpl{font:400 54px/1 "Lilita One",Nunito,sans-serif;color:#ffffff50;text-align:center;white-space:nowrap}
+.lrpl.on{color:var(--snow);text-shadow:0 5px 0 var(--red2)}
+.lrt{height:112px;border-radius:26px;display:grid;place-items:center;background:var(--bg2);border:5px solid var(--gold2);font:400 88px/1 "Lilita One",Nunito,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.lrt.low{color:#fff;background:var(--red);border-color:#ff8a95}
+.lrb{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,minmax(0,1fr));grid-auto-flow:column;gap:12px 26px;padding:16px;border-radius:30px;background:#04170f;border:6px solid var(--gold2)}
+.lrc{position:relative;border-radius:14px;background:#0b2a1c;box-shadow:inset 0 4px 0 #00000055;display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:hidden;transition:background .3s}
+.lrc .ans{padding-left:24px;opacity:0;transition:opacity .3s}
+.lrc .pt{min-width:110px;font-size:50px;background:#ffffff10;color:transparent;transition:background .3s}
+.lrc.open{background:linear-gradient(180deg,#fffdf7,#f3e9d6);color:var(--dark);box-shadow:inset 0 -5px 0 #0000001f}
+.lrc.open .ans{opacity:1}
+.lrc.open .pt{background:var(--red);color:#fff}
+.lrc.zero .pt{background:#6b5e55}
 .tvcode{justify-self:end;font-size:22px;font-weight:800;color:var(--soft)}
 .join{display:grid;grid-template-columns:320px auto;gap:50px;align-items:center;text-align:left;margin:40px auto 0;width:max-content;max-width:1400px}
 .qr{width:320px;height:320px;background:#fff;border-radius:22px;padding:12px}
@@ -138,8 +153,6 @@ button{cursor:pointer}
 .tm.ctrl{border-color:var(--gold)}
 .tm input{width:100%;text-align:center;background:#00000033;border:2px solid #ffffff2a;border-radius:10px;padding:6px;font-size:16px;font-weight:800}
 .tm .sc{font:400 40px/1 "Lilita One",Nunito,sans-serif;color:var(--gold)}
-.tm .row{display:flex;gap:6px}
-.tm .row .btn{min-width:52px;padding:6px 10px}
 .seg{display:inline-flex;border-radius:12px;overflow:hidden;border:2px solid #ffffff33}
 .seg button{min-height:46px;min-width:56px;border:0;background:transparent;font-weight:800}
 .seg button.on{background:var(--gold);color:var(--dark)}
@@ -152,6 +165,22 @@ select{min-height:48px;width:100%;font-size:16px;border-radius:12px;border:2px s
 .card2 h2{font:400 28px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 6px}
 .card2 p{margin:0 0 10px;color:var(--soft)}
 textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#04170f;border:2px solid #ffffff33;border-radius:12px;padding:12px;resize:vertical}
+/* lightning round on the phone */
+.lrq{margin-top:10px;padding:10px;border-radius:14px;background:#00000026;border:3px solid transparent}
+.lrq.now{border-color:var(--gold)}
+.lrq h3{color:var(--ink);font-size:17px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid transparent;background:#fff8ec;color:var(--dark);font-weight:800;font-size:15px;line-height:1.15;text-align:left}
+.chip b{font:400 19px/1 "Lilita One",Nunito,sans-serif;color:var(--red)}
+.chip.on{background:var(--gold);border-color:#fff;box-shadow:0 0 0 3px #f2c14e66}
+.chip.dup{background:#0b2a1c;color:#9fb8a9}
+.chip.dup::after{content:"Player 1";font-size:12px;color:var(--gold)}
+.chip.none{background:#ffffff1a;color:var(--ink)}
+.chip.none b{color:var(--soft)}
+.chip.none.on{background:var(--gold);color:var(--dark)}
+.lrclock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lrclock b{font:400 54px/1 "Lilita One",Nunito,sans-serif;color:var(--gold);min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.lrclock b.low{color:#ff8a95}
 .err{color:#ff9aa4;min-height:24px;font-weight:800}
 @media(prefers-reduced-motion:reduce){.back,.front{transition:none}.tvteam.win{animation:none}}
 </style>
@@ -187,6 +216,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     </div>
     <div class="tvq title" id="tq">Christmas Feud</div>
     <div class="tvboard" id="tboard"></div>
+    <div class="tlr" id="tlr" hidden><div class="lrtop"><div class="lrpl" id="tlp0">Player 1</div><div class="lrt" id="tlrt">20</div><div class="lrpl" id="tlp1">Player 2</div></div><div class="lrb" id="tlrb"></div></div>
     <div class="tvfoot"><div></div><div class="tvx" id="tx"></div><div class="tvcode" id="tcode"></div></div>
     <div class="ov ovx" id="ovx" hidden><div></div></div>
     <div class="ov ovi" id="ovi" hidden><div><b id="ovib">Round 2</b><span id="ovis"></span></div></div>
@@ -209,7 +239,16 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
       <p class="small mt" id="pmsg"></p>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="hlr" hidden>
+      <h2>Lightning round</h2>
+      <p class="small">Two players from one team answer the same 5 questions: 20 seconds for Player 1, 25 for Player 2. 200 points wins.</p>
+      <div class="line mt"><span class="small">Team</span><div class="seg" id="lrteam"><button data-t="0" type="button"></button><button data-t="1" type="button"></button></div></div>
+      <div class="line mt"><span class="small">Answering</span><div class="seg" id="lrpl"><button data-p="0" type="button">Player 1</button><button data-p="1" type="button">Player 2</button></div></div>
+      <div class="lrclock mt"><b id="lrtime">20</b><button class="btn gold" id="lrgo" type="button">Start timer</button><button class="btn" id="lrreset" type="button">Reset</button></div>
+      <div id="lrqs"></div>
+    </div>
+
+    <div class="sec" id="hmain">
       <h3 id="hqn">Question 1 of 14</h3>
       <h2 id="hq"></h2>
       <div class="alist" id="alist"></div>
@@ -217,7 +256,17 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     <p class="msg" id="hmsg" aria-live="polite"></p>
     <button class="btn big mt undo" id="bUndo" type="button">Undo</button>
 
-    <div class="sec">
+    <div class="sec" id="hlr2" hidden>
+      <button class="btn gold big" id="lrrev" type="button">Reveal Player 1's answers</button>
+      <button class="btn big mt" id="lrhide" type="button">Player 1's answers on the TV</button>
+      <button class="btn big mt" id="lrdone" type="button">Show the final result</button>
+      <div class="grid2 mt">
+        <button class="btn" id="lrnew" type="button">Pick different questions</button>
+        <button class="btn" id="lrexit" type="button">Back to the main game</button>
+      </div>
+    </div>
+
+    <div class="sec" id="hctl">
       <div class="xs" id="hx" aria-label="Strikes"></div>
       <button class="btn red big" id="bX" type="button">Wrong answer (X)</button>
       <div class="grid2 mt">
@@ -228,17 +277,18 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
         <button class="btn big" id="bAll" type="button">Reveal the rest</button>
         <button class="btn big" id="bNext" type="button">Next question</button>
       </div>
+      <button class="btn big mt" id="bLR" type="button">Start the lightning round</button>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="hteams">
       <h3>Teams. Tap “Playing” for the team that won the face-off.</h3>
       <div class="grid2">
-        <div class="tm" id="hm0"><input id="hn0" maxlength="28" aria-label="Left team name"><div class="sc" id="hs0">0</div><button class="btn" data-ctl="0" type="button">Playing</button><div class="row"><button class="btn" data-adj="0,-5" type="button" aria-label="Left team minus 5">−5</button><button class="btn" data-adj="0,5" type="button" aria-label="Left team plus 5">+5</button></div></div>
-        <div class="tm" id="hm1"><input id="hn1" maxlength="28" aria-label="Right team name"><div class="sc" id="hs1">0</div><button class="btn" data-ctl="1" type="button">Playing</button><div class="row"><button class="btn" data-adj="1,-5" type="button" aria-label="Right team minus 5">−5</button><button class="btn" data-adj="1,5" type="button" aria-label="Right team plus 5">+5</button></div></div>
+        <div class="tm" id="hm0"><input id="hn0" maxlength="28" aria-label="Left team name"><div class="sc" id="hs0">0</div><button class="btn" data-ctl="0" type="button">Playing</button></div>
+        <div class="tm" id="hm1"><input id="hn1" maxlength="28" aria-label="Right team name"><div class="sc" id="hs1">0</div><button class="btn" data-ctl="1" type="button">Playing</button></div>
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="hset">
       <h3>Game settings</h3>
       <div class="line"><span class="small">Points this round</span><div class="seg" id="hmult"><button data-m="1" type="button">×1</button><button data-m="2" type="button">×2</button><button data-m="3" type="button">×3</button></div></div>
       <div class="line mt"><button class="btn" id="bShowQ" type="button">Question shown on TV</button></div>
@@ -255,7 +305,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
 <div class="ed" id="ed" hidden>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="edT">
     <h2 id="edT">Edit questions</h2>
-    <p>Put the question on the first line, then one answer per line as <b>answer | points</b>. You can have up to 8 answers. An optional line starting <b>Source:</b> shows on the TV. Leave a blank line between questions.</p>
+    <p>Put the question on the first line, then one answer per line as <b>answer | points</b>. You can have up to 8 answers. A line starting <b>Source:</b> is kept as a note and isn't shown. Leave a blank line between questions.</p>
     <textarea id="edTx" spellcheck="false"></textarea>
     <div class="err" id="edErr"></div>
     <div class="line">
@@ -365,17 +415,17 @@ const sBell=()=>{[1568,2093,1568,2093].forEach((f,i)=>tone(f,.5,"sine",.18,i*.16
 let S=null,hist=[],seq=0,room=null,hostStarted=false,tvPeers=0,bcTvAt=0,roomOk=null,sendErr="";
 const hid=Math.random().toString(36).slice(2,10);
 function savedQs(){try{const t=localStorage.getItem(KEY);if(t){const v=JSON.parse(t);if(Array.isArray(v)&&v.length)return v}}catch(e){}return null}
-function fresh(qs){return{teams:[{name:"Group One",score:0},{name:"Group Two",score:0}],qs:qs||savedQs()||clone(DEF),qv:QV,gid:Math.random().toString(36).slice(2,8),qi:0,round:1,played:[],rev:[],strikes:0,bank:0,awarded:false,control:null,mult:1,over:false,showQ:true,xseq:0,xn:0,aseq:0,lastAward:null}}
+function fresh(qs){return{teams:[{name:"Group One",score:0},{name:"Group Two",score:0}],qs:qs||savedQs()||clone(DEF),qv:QV,gid:Math.random().toString(36).slice(2,8),qi:0,round:1,played:[],rev:[],strikes:0,bank:0,awarded:false,control:null,mult:1,over:false,showQ:true,xseq:0,xn:0,aseq:0,lastAward:null,lr:null}}
 function roundReset(){S.rev=[];S.strikes=0;S.bank=0;S.awarded=false;S.control=null;S.mult=S.round>=6?3:S.round>=4?2:1}
 const cur=()=>S.qs[S.qi];
 const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function payload(){const q=cur();let winner=-1;if(S.over){const[a,b]=S.teams;winner=a.score===b.score?2:a.score>b.score?0:1}
-return{v:1,hid,seq,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
+return{v:1,hid,seq,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
 function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc&&pcOpen)try{pc.send(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
-function change(fn,label){stopSeq();hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();fn();seq++;persist();hRender();broadcast()}
-function undo(){stopSeq();const h=hist.pop();if(!h)return;S=JSON.parse(h.s);seq++;persist();hRender();broadcast()}
-function message(){const c=S.control;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Pick one more question to break it.":`Game over: ${nm(a.score>b.score?0:1)} wins.`}
+function change(fn,label){stopSeq();lrMsg="";hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();fn();seq++;persist();hRender();broadcast()}
+function undo(){stopSeq();lrMsg="";const h=hist.pop();if(!h)return;const kt=S.lr&&S.lr.t;S=JSON.parse(h.s);if(S.lr&&kt)S.lr.t=kt;seq++;persist();hRender();broadcast()}
+function message(){const c=S.control;if(S.lr)return lrMessage();if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Pick one more question to break it, or start the lightning round.":`Game over: ${nm(a.score>b.score?0:1)} wins. Start the lightning round for the finale.`}
 if(S.awarded)return"Points awarded. Reveal the rest if you like, then tap Next question.";
 if(S.strikes>=3&&c!=null)return`Three strikes! ${nm(1-c)} gets one guess to steal. Right answer: award to ${nm(1-c)}. Wrong: tap X, then award to ${nm(c)}.`;
 if(c==null)return"Face-off: read the question. The first good answer wins. Tap “Playing” for that team.";
@@ -383,7 +433,8 @@ if(S.rev.length===cur().a.length)return`Board cleared! Award the points to ${nm(
 return`${nm(c)} is playing. ${3-S.strikes} ${3-S.strikes===1?"strike":"strikes"} left.`}
 function conn(){const el=$("conn");let t,c;const on=tvPeers>0||Date.now()-bcTvAt<9000||pcOpen;if(sendErr){t=sendErr;c="no"}else if(on){t=pcOpen?`TV ${hCode} connected`:"TV connected";c="ok"}else if(usePeer&&hCode.length<4){t="Enter the TV's code";c="no"}else if(usePeer&&pErr){t="TV not connected";c="no"}else if(usePeer){t=`Connecting to TV ${hCode}…`;c=""}else if(roomOk===false&&!bc){t="Can't reach the TV from here";c="no"}else{t="Waiting for the TV";c=""}el.textContent=t;el.className="conn "+c;if(usePeer){$("pair").hidden=pcOpen;$("pmsg").textContent=pErr}}
 function hRender(){const q=cur();
-$("hround").textContent=`Round ${S.round}`+(S.mult>1?` (×${S.mult})`:"");$("hbank").textContent=S.awarded?0:S.bank*S.mult;
+$("hround").textContent=S.lr?"Lightning round":`Round ${S.round}`+(S.mult>1?` (×${S.mult})`:"");$("hbank").textContent=S.lr?lrTotal():S.awarded?0:S.bank*S.mult;
+["hmain","hctl","hteams","hset"].forEach(id=>$(id).hidden=!!S.lr);$("hlr").hidden=$("hlr2").hidden=!S.lr;if(S.lr)lrRender();
 $("hqn").textContent=`Question ${S.qi+1} of ${S.qs.length}`+(S.played.includes(S.qi)?", already played":"");$("hq").textContent=q.q;
 $("alist").innerHTML=q.a.map((a,i)=>`<button class="arow${S.rev.includes(i)?" on":""}" data-i="${i}" type="button"><span class="n">${i+1}</span><span class="t">${esc(a[0])}</span><span class="p">${esc(a[1])}</span></button>`).join("");
 $("hmsg").textContent=message();
@@ -394,7 +445,7 @@ document.querySelectorAll("#hmult button").forEach(b=>b.classList.toggle("on",+b
 $("bShowQ").textContent=S.showQ?"Question shown on TV: on":"Question shown on TV: off";$("bShowQ").classList.toggle("on",S.showQ);
 $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
 const h=hist[hist.length-1];$("bUndo").disabled=!h;$("bUndo").textContent=h?`Undo: ${h.l}`:"Nothing to undo";
-$("bAll").textContent=seqT?"Stop revealing":"Reveal the rest";$("bAll").disabled=!seqT&&S.rev.length===q.a.length;conn()}
+$("bAll").textContent=seqT&&!S.lr?"Stop revealing":"Reveal the rest";$("bAll").disabled=!seqT&&S.rev.length===q.a.length;conn()}
 function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;change(()=>{S.rev.push(i);if(!S.awarded)S.bank+=+a[i][1]||0},`revealed “${a[i][0]}”`)}
 function strike(){if(S.awarded||S.over)return;change(()=>{if(S.strikes<3){S.strikes++;S.xn=S.strikes}else S.xn=1;S.xseq++},"wrong answer (X)")}
 function award(t){if(S.awarded||S.bank===0)return;change(()=>{const p=S.bank*S.mult;S.teams[t].score+=p;S.awarded=true;S.aseq++;S.lastAward={t,p}},`${S.bank*S.mult} points to ${nm(t)}`)}
@@ -404,15 +455,65 @@ function stopSeq(){if(seqT){clearTimeout(seqT);seqT=null}}
 function revealAll(){if(seqT){stopSeq();hRender();return}if(S.rev.length===cur().a.length)return;change(()=>{},"reveal the rest");revealStep()}
 function revealStep(){seqT=null;const a=cur().a,i=a.findIndex((_,k)=>!S.rev.includes(k));if(i<0){hRender();return}S.rev.push(i);seq++;persist();
 if(a.some((_,k)=>!S.rev.includes(k)))seqT=setTimeout(revealStep,GAP);hRender();broadcast()}
+/* ---------------- lightning round (host) ----------------
+   Two players from one team answer the same questions against the clock. The host taps the survey answer each player gives;
+   nothing shows on the TV until the host reveals that player's answers. Repeating Player 1's answer buzzes. 200 points wins. */
+const LRN=5,LRGOAL=200,LRSEC=[20,25],LRGAP=2000;let lrMsg="";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function lrPickQs(){const n=S.qs.length,all=[...Array(n).keys()],un=all.filter(i=>!S.played.includes(i)&&i!==S.qi);
+return[...shuf(un.filter(i=>S.qs[i].a.length>=4)),...shuf(un.filter(i=>S.qs[i].a.length<4)),...shuf(all.filter(i=>!un.includes(i)))].slice(0,Math.min(LRN,n))}
+function lrFresh(team){const qis=lrPickQs(),e=()=>qis.map(()=>null),f=()=>qis.map(()=>false);return{team,qis,pl:0,picks:[e(),e()],shown:[f(),f()],hide1:false,done:false,t:{left:LRSEC[0],end:null},tseq:0,dseq:0}}
+const lrLeft=()=>{const t=S.lr.t;return t.end?Math.max(0,(t.end-Date.now())/1000):t.left};
+function lrCell(k,i){const L=S.lr,pk=L.picks[k][i],a=pk>=0?S.qs[L.qis[i]].a[pk]:null;return pk==null?["No answer",0]:a?[String(a[0]).slice(0,40),+a[1]||0]:["Not on the board",0]}
+function lrTotal(){const L=S.lr;let t=0;for(let k=0;k<2;k++)L.qis.forEach((_,i)=>{if(L.shown[k][i])t+=lrCell(k,i)[1]});return t}
+function lrPayload(){const L=S.lr;return{team:L.team,pl:L.pl,h1:!!L.hide1&&!L.done,c:[0,1].map(k=>L.qis.map((_,i)=>L.shown[k][i]&&!(k===0&&L.hide1&&!L.done)?lrCell(k,i):null)),tot:lrTotal(),goal:LRGOAL,tl:Math.round(lrLeft()*10)/10,tr:!!L.t.end,tseq:L.tseq,dseq:L.dseq,done:L.done}}
+function lrMessage(){if(lrMsg)return lrMsg;const L=S.lr,k=L.pl,tot=lrTotal();
+if(L.done)return tot>=LRGOAL?`${nm(L.team)} reached ${LRGOAL}! The result is on the TV.`:`The result is on the TV: ${tot} points.`;
+if(L.shown[k].every(Boolean))return k===0?`${tot} points so far. Switch to Player 2 and bring them back in. Player 1's answers get hidden on the TV.`:`${tot} points in all. Tap “Show the final result.”`;
+if(L.shown[k].some(Boolean))return`Revealing Player ${k+1}'s answers…`;
+if(L.picks[k].every(x=>x!=null))return`All answered. Tap “Reveal Player ${k+1}'s answers.”`;
+if(!L.t.end&&lrLeft()<=0)return`Time's up! Tap “Reveal Player ${k+1}'s answers.” Any question they didn't get to scores 0.`;
+return`Player ${k+1}: start the timer, read each question fast, and tap the answer they give.`+(k?" If they repeat Player 1's answer, tap it to buzz, and they try again.":" Send Player 2 out of the room first.")}
+function lrRender(){const L=S.lr,k=L.pl;
+document.querySelectorAll("#lrteam button").forEach(b=>{const t=+b.dataset.t;b.textContent=nm(t);b.classList.toggle("on",L.team===t)});
+document.querySelectorAll("#lrpl button").forEach(b=>b.classList.toggle("on",+b.dataset.p===k));
+lrClock();
+const now=L.picks[k].findIndex(x=>x==null);
+$("lrqs").innerHTML=L.qis.map((qi,i)=>{const q=S.qs[qi],mine=L.picks[k][i],p1=L.picks[0][i],t=q.q.replace(/^We asked [^:]*:\s*/,"");
+return`<div class="lrq${i===now?" now":""}"><h3>${i+1}. ${esc(t.charAt(0).toUpperCase()+t.slice(1))}</h3><div class="chips">${q.a.map((a,j)=>`<button class="chip${mine===j?" on":""}${k===1&&p1===j?" dup":""}" data-q="${i}" data-a="${j}" type="button"><span>${esc(a[0])}</span><b>${esc(a[1])}</b></button>`).join("")}<button class="chip none${mine===-1?" on":""}" data-q="${i}" data-a="-1" type="button"><span>Not on the board</span><b>0</b></button></div></div>`}).join("");
+const run=!!seqT;$("lrrev").textContent=run?"Stop revealing":`Reveal Player ${k+1}'s answers`;$("lrrev").disabled=!run&&L.shown[k].every(Boolean);
+$("lrhide").hidden=k!==1||!L.shown[0].some(Boolean);$("lrhide").textContent=L.hide1?"Player 1's answers on the TV: hidden":"Player 1's answers on the TV: shown";$("lrhide").classList.toggle("on",!L.hide1);
+$("lrdone").textContent=L.done?"Hide the final result":"Show the final result";$("lrdone").classList.toggle("gold",!L.done&&L.shown[1].every(Boolean));
+$("lrnew").disabled=L.picks.some(p=>p.some(x=>x!=null))}
+function lrClock(){const L=S.lr,l=lrLeft(),full=LRSEC[L.pl],el=$("lrtime");el.textContent=Math.ceil(l-1e-6);el.classList.toggle("low",l<=5);
+$("lrgo").textContent=L.t.end?"Pause":l<=0?"Restart timer":l<full?"Resume":"Start timer"}
+function lrTimer(cmd){const L=S.lr;if(!L)return;if(cmd==="go"){if(L.t.end)L.t={left:lrLeft(),end:null};else{if(L.t.left<=0)L.t.left=LRSEC[L.pl];L.t.end=Date.now()+L.t.left*1000}}else L.t={left:LRSEC[L.pl],end:null};seq++;persist();hRender();broadcast()}
+function lrPick(i,a){const L=S.lr,k=L.pl,q=S.qs[L.qis[i]],lab=a>=0?q.a[a][0]:"Not on the board";
+if(k===1&&a>=0&&L.picks[0][i]===a&&L.picks[1][i]!==a){L.dseq++;seq++;persist();broadcast();hRender();lrMsg=`Duplicate! Player 1 already said “${lab}.” They need another answer.`;$("hmsg").textContent=lrMsg;return}
+const nv=L.picks[k][i]===a?null:a;change(()=>{S.lr.picks[k][i]=nv},nv==null?`cleared Player ${k+1}'s answer ${i+1}`:`Player ${k+1}: “${lab}”`)}
+function lrRevealAll(){if(seqT){stopSeq();hRender();return}const L=S.lr,k=L.pl;if(L.shown[k].every(Boolean))return;if(L.t.end)L.t={left:lrLeft(),end:null};change(()=>{if(k===1)S.lr.hide1=false},`reveal Player ${k+1}'s answers`);lrStep(k)}
+function lrStep(k){seqT=null;const L=S.lr;if(!L)return;const i=L.shown[k].findIndex(x=>!x);if(i<0){hRender();return}L.shown[k][i]=true;seq++;persist();if(L.shown[k].some(x=>!x))seqT=setTimeout(()=>lrStep(k),LRGAP);hRender();broadcast()}
+function lrSetup(){
+$("bLR").onclick=()=>change(()=>{const[a,b]=S.teams;S.lr=lrFresh(a.score>=b.score?0:1)},"start lightning round");
+$("lrteam").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.t!==S.lr.team)change(()=>{S.lr.team=+b.dataset.t},`${nm(+b.dataset.t)} plays the lightning round`)};
+$("lrpl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.p;if(k!==S.lr.pl)change(()=>{const L=S.lr;L.pl=k;L.t={left:LRSEC[k],end:null};L.hide1=k===1&&L.shown[0].some(Boolean)},`Player ${k+1} answering`)};
+$("lrgo").onclick=()=>lrTimer("go");$("lrreset").onclick=()=>lrTimer("reset");
+$("lrqs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)lrPick(+b.dataset.q,+b.dataset.a)});
+$("lrrev").onclick=lrRevealAll;
+$("lrhide").onclick=()=>change(()=>{S.lr.hide1=!S.lr.hide1},S.lr.hide1?"show Player 1's answers":"hide Player 1's answers");
+$("lrdone").onclick=()=>change(()=>{S.lr.done=!S.lr.done;if(S.lr.done)S.lr.t={left:lrLeft(),end:null}},S.lr.done?"hide the result":"show the result");
+$("lrnew").onclick=()=>change(()=>{S.lr.qis=lrFresh(S.lr.team).qis},"new lightning questions");
+$("lrexit").onclick=()=>change(()=>{S.lr=null},"leave the lightning round");
+setInterval(()=>{const L=S.lr;if(!L||!L.t.end)return;if(lrLeft()<=0){L.t={left:0,end:null};L.tseq++;seq++;persist();broadcast();hRender()}else lrClock()},200)}
 function next(){change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const n=S.qs.length;let j=-1;for(let k=1;k<=n;k++){const c=(S.qi+k)%n;if(!S.played.includes(c)){j=c;break}}if(j<0){S.over=true;return}S.over=false;S.qi=j;S.round++;roundReset()},"next question")}
 function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name);S=fresh();S.teams.forEach((t,i)=>t.name=names[i]);roundReset()}if(!S){S=fresh();roundReset()}
-S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.gid=S.gid||"g";
+S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.gid=S.gid||"g";S.lr=S.lr||null;
 window.claude?.hot?.snapshot?.(()=>S);
 $("alist").addEventListener("click",e=>{const b=e.target.closest(".arow");if(b)reveal(+b.dataset.i)});
 $("bX").onclick=strike;$("bA0").onclick=()=>award(0);$("bA1").onclick=()=>award(1);$("bAll").onclick=revealAll;$("bNext").onclick=next;
 $("bUndo").onclick=undo;
+lrSetup();
 document.querySelectorAll("[data-ctl]").forEach(b=>b.onclick=()=>{const t=+b.dataset.ctl;change(()=>{S.control=S.control===t?null:t},S.control===t?`${nm(t)} not playing`:`${nm(t)} playing`)});
-document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>{const[t,d]=b.dataset.adj.split(",").map(Number);change(()=>{S.teams[t].score=Math.max(0,S.teams[t].score+d)},`${d>0?"+":"−"}${Math.abs(d)} for ${nm(t)}`)});
 for(let i=0;i<2;i++){let tmr=0;$("hn"+i).addEventListener("input",e=>{S.teams[i].name=e.target.value;persist();hRender();clearTimeout(tmr);tmr=setTimeout(()=>{seq++;broadcast()},250)})}
 $("hmult").onclick=e=>{const b=e.target.closest("button");if(b)change(()=>{S.mult=+b.dataset.m},"points multiplier")};
 $("bShowQ").onclick=()=>change(()=>{S.showQ=!S.showQ},"question shown on TV");
@@ -442,7 +543,23 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden)clo
 let T=null,tvStarted=false,introT=0,xT=0;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("stage").style.setProperty("--k",k)}
 function valid(d){return d&&typeof d==="object"&&d.v===1&&Array.isArray(d.teams)&&d.teams.length===2&&Array.isArray(d.a)&&d.a.length<=8&&typeof d.key==="string"}
-function clean(d){return{hid:str(d.hid,20),seq:num(d.seq),key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score)})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1}}
+function clean(d){return{hid:str(d.hid,20),seq:num(d.seq),key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score)})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),lr:cleanLR(d.lr),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1}}
+function cleanLR(x){if(!x||typeof x!=="object"||!Array.isArray(x.c)||x.c.length!==2)return null;const c=x.c.map(col=>Array.isArray(col)?col.slice(0,8).map(v=>Array.isArray(v)?[str(v[0],40),num(v[1])]:null):[]);if(c[0].length!==c[1].length)return null;
+return{team:x.team===1?1:0,pl:x.pl===1?1:0,h1:!!x.h1,c,tot:num(x.tot),goal:Math.max(1,num(x.goal)),tl:Math.min(99,Math.max(0,+x.tl||0)),tr:!!x.tr,tseq:num(x.tseq),dseq:num(x.dseq),done:!!x.done}}
+let lrEnd=null,lrRest=0,lrSec=-1;
+function lrBuild(n){$("tlrb").style.gridTemplateRows=`repeat(${Math.max(n,1)},minmax(0,1fr))`;let h="";for(let k=0;k<2;k++)for(let i=0;i<n;i++)h+=`<div class="lrc" id="lc${k}_${i}"><span class="ans"></span><span class="pt pt2"></span></div>`;$("tlrb").innerHTML=h}
+function lrSet(k,i,x){const el=$(`lc${k}_${i}`);if(!el)return;const a=el.querySelector(".ans"),p=el.querySelector(".pt");if(x){a.textContent=x[0];p.textContent=x[1];el.classList.add("open");el.classList.toggle("zero",!x[1]);fitAns(a)}else{a.textContent="";p.textContent="";el.classList.remove("open","zero")}}
+function lrTick(){if($("tlr").hidden)return;const l=lrEnd?Math.max(0,(lrEnd-performance.now())/1000):lrRest,s=Math.ceil(l-1e-6),el=$("tlrt");if(s!==lrSec){if(lrEnd&&s>0&&s<=5&&lrSec>s)tone(1046,.12,"square",.22);lrSec=s;el.textContent=s}el.classList.toggle("low",s<=5&&(!!lrEnd||s===0))}
+function tvLR(d,p,live){const L=d.lr,P=p&&p.lr;$("tq").hidden=$("tboard").hidden=$("tx").hidden=!!L;$("tlr").hidden=!L;if(!L)return;
+const n=L.c[0].length;if(!P||P.c[0].length!==n){lrBuild(n);if(live){$("ovib").textContent="Lightning round";$("ovis").textContent=`Reach ${L.goal} points`;const o=$("ovi");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2600);sBell()}}
+let ding=0,buzz=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const x=L.c[k][i],was=P&&P.c[0].length===n?P.c[k][i]:null;if(x&&(!was||x[0]!==was[0]||x[1]!==was[1])){lrSet(k,i,x);if(!was&&!(k===0&&P&&P.h1&&!L.h1)){if(x[1])ding++;else buzz++}}else if(!x&&was)lrSet(k,i,null);else if(x&&!was)lrSet(k,i,x)}
+if(!P||P.c[0].length!==n)for(let k=0;k<2;k++)for(let i=0;i<n;i++)lrSet(k,i,L.c[k][i]);
+if(live&&P){if(ding)sDing();else if(buzz)sBuzz();if(L.dseq>P.dseq||L.tseq>P.tseq)sBuzz()}
+for(let k=0;k<2;k++)$("tlp"+k).classList.toggle("on",L.pl===k&&!L.done);
+lrEnd=L.tr?performance.now()+L.tl*1000:null;lrRest=L.tl;lrSec=-1;if(P&&P.tr&&!L.tr)lrSec=Math.ceil(L.tl-1e-6);lrTick();
+const bank=$("tbank");if(live&&P&&L.tot!==P.tot)countUp(bank,P.tot,L.tot);else bank.textContent=L.tot;$("trb").textContent="Lightning round";
+for(let i=0;i<2;i++)$("tt"+i).classList.toggle("ctrl",L.team===i&&!L.done);
+const w=$("ovw");w.hidden=!L.done;if(L.done){$("ovwj").hidden=true;const win=L.tot>=L.goal,tm=d.teams[L.team].name;w.querySelector("h2").textContent=win?`${tm} did it!`:`${L.tot} points!`;$("ovwp").textContent=win?`${L.tot} points in the lightning round. The goal was ${L.goal}.`:`${tm} needed ${L.goal} in the lightning round. So close!`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&P&&!P.done)win?sWin():sBell()}}
 function buildBoard(d){const n=d.a.length+(d.a.length%2),rows=Math.max(1,n/2);const b=$("tboard");b.style.gridTemplateRows=`repeat(${Math.max(4,rows)},minmax(0,1fr))`;let h="";for(let i=0;i<Math.max(8,n);i++){if(i>=d.a.length){h+=`<div class="blank"></div>`;continue}h+=`<div class="tile still" id="tl${i}"><div class="face back g${(i+Math.floor(i/4))%2}"><span class="tag">${i+1}</span></div><div class="face front"><span class="ans"></span><span class="pt"></span></div></div>`}b.innerHTML=h;b.style.gridTemplateRows=`repeat(4,minmax(0,1fr))`;
 d.a.forEach((x,i)=>setTile(i,x,false));requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tile.still").forEach(t=>t.classList.remove("still"))))}
 /* shrink long answers to fit the tile, then wrap to two lines if needed */
@@ -465,8 +582,9 @@ if(live&&d.xseq>p.xseq){showX(d.xn);sBuzz()}
 $("tbank").textContent=d.bank;$("trb").textContent=`Round ${d.round}`+(d.mult===2?", double points":d.mult===3?", triple points":"");
 const tq=$("tq");tq.textContent=d.q||"Christmas Feud";tq.classList.toggle("title",!d.q);
 
-$("tx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<d.strikes?" on":""}">X</span>`).join("")}
-function tvStart(){garland($("tvgar"),1600);fit();addEventListener("resize",fit);
+$("tx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<d.strikes?" on":""}">X</span>`).join("");
+tvLR(d,p,live)}
+function tvStart(){setInterval(lrTick,100);garland($("tvgar"),1600);fit();addEventListener("resize",fit);
 $("tx").innerHTML=[0,1,2].map(()=>`<span class="sx">X</span>`).join("");
 buildBoard({a:new Array(8).fill(null)});
 $("ovs").onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tvStarted=true;$("ovs").hidden=true;fs()};
