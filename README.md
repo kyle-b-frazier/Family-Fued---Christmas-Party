@@ -52,3 +52,7 @@ The 27 built-in questions all have answers you can guess and argue about: the mo
 On polls where people could pick several answers, the percentages were scaled so the board adds up to about 100. Sources aren't shown in the game. Each question's poll, link and original percentages are kept in `index.html`, in the `DEF` list.
 
 Click **Edit questions** to change them. Put each question on its own line, then one answer per line as `answer | points`, with a blank line between questions. A line starting with `Source:` is kept as a note and isn't shown. Your edits are saved in that browser.
+
+## Credits
+
+The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 on Freesound (https://freesound.org/s/54047/), released into the public domain under CC0. The other sounds are made in the browser.
