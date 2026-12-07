@@ -35,7 +35,7 @@ The **Undo** button under the answers takes back the last thing you did and says
 When the main game ends (or whenever you like), tap **Start the lightning round** on the phone. One team sends up two players; the leading team is picked by default, and you can switch it.
 
 1. Send Player 2 out of the room. Tap **Start timer** (20 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
-2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with a ding for each hit and a buzzer for a miss.
+2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with "Jingle Bells" for each hit and a buzzer for a miss.
 3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 25 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
 4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
 
@@ -55,4 +55,4 @@ Click **Edit questions** to change them. Put each question on its own line, then
 
 ## Credits
 
-The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 on Freesound (https://freesound.org/s/54047/), released into the public domain under CC0. The other sounds are made in the browser.
+The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 on Freesound (https://freesound.org/s/54047/), released into the public domain under CC0. The answer reveal plays the opening of "Jingle Bells" (public domain) over "Sleigh bells shaking 1" by ondrosik on Freesound (https://freesound.org/s/877657/, CC0). The other sounds are made in the browser.
